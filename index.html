@@ -8,7 +8,7 @@
       name="description"
       content="Ego-Introspect — a dataset for egocentric introspection."
     />
-    <link rel="stylesheet" href="./assets/css/main.css" />
+    <link rel="stylesheet" href="./assets/css/main.css?v=20261202" />
   </head>
   <body>
     <!-- ===================== Navigation ===================== -->
@@ -19,7 +19,7 @@
           <span>Ego-Introspect</span>
         </a>
         <a class="nav__link nav__link--active" href="./index.html">Home</a>
-        <a class="nav__link" href="./benchmark.html">Benchmark</a>
+        <a class="nav__link" href="./dataset.html">Dataset</a>
         <a class="nav__link" href="./blog.html">Blog</a>
       </div>
       <div class="nav__right">
@@ -54,28 +54,47 @@
             A multimodal egocentric dataset and benchmark for understanding what
             users feel, want, and need to remember.
           </p>
-          <a
-            class="hero__cta"
-            href="https://arxiv.org/abs/2605.17262"
-            target="_blank"
-            rel="noopener"
-          >
-            Read Paper
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+          <div class="hero__actions">
+            <a
+              class="hero__cta"
+              href="https://arxiv.org/abs/2605.17262"
+              target="_blank"
+              rel="noopener"
             >
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
-          </a>
+              Read Paper
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <a class="hero__cta" href="./dataset.html">
+              Get Dataset
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+          </div>
         </div>
 
         <div class="hero__scrollcue">Scroll</div>
@@ -793,7 +812,178 @@
                 </div>
               </article>
               <article class="slide" data-slide="2">
-                <div class="slide-placeholder">Slide 03 — coming soon</div>
+                <div class="feature2">
+                  <header class="feature2__header">
+                    <h2 class="feature2__title">
+                      Synchronized Multimodal Wearable <span class="feature2__title-accent">Signals</span>
+                    </h2>
+                    <p class="feature2__subtitle">
+                      EgoIntrospect aligns first-person video, audio, gaze, motion, and physiological
+                      signals across wearable devices.
+                    </p>
+                  </header>
+
+                  <div class="feature2__panel">
+                    <div class="feature2__panel-label">CROSS-DEVICE WEARABLE SETUP</div>
+
+                    <div class="feature2__body">
+                      <!-- LEFT: device stack -->
+                      <aside class="device-stack">
+                        <div class="device-card">
+                          <div class="device-card__thumb" data-device="glasses">
+                            <img src="./assets/homepage/pupil_labs_neon.png" alt="" onerror="this.style.display='none'">
+                          </div>
+                          <div class="device-card__body">
+                            <div class="device-card__name"><a class="device-card__link" href="https://pupil-labs.com/products/neon" target="_blank" rel="noopener">Smart Glasses</a></div>
+                            <div class="device-card__tags">
+                              <span class="device-tag">Video</span>
+                              <span class="device-tag">Audio</span>
+                              <span class="device-tag">Gaze</span>
+                              <span class="device-tag">Head IMU</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="device-card">
+                          <div class="device-card__thumb" data-device="watch">
+                            <img src="./assets/homepage/apple_watch.png" alt="" onerror="this.style.display='none'">
+                          </div>
+                          <div class="device-card__body">
+                            <div class="device-card__name">Apple Watch</div>
+                            <div class="device-card__tags">
+                              <span class="device-tag">Activity</span>
+                              <span class="device-tag">Heart Rate</span>
+                              <span class="device-tag">Wrist Motion (IMU)</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="device-card">
+                          <div class="device-card__thumb" data-device="strap">
+                            <img src="./assets/homepage/raloway.png" alt="" onerror="this.style.display='none'">
+                          </div>
+                          <div class="device-card__body">
+                            <div class="device-card__name"><a class="device-card__link" href="https://raloway.com/index.php?m=home&c=Lists&a=index&tid=23" target="_blank" rel="noopener">Physiological Strap</a></div>
+                            <div class="device-card__tags">
+                              <span class="device-tag">Heart Rate</span>
+                              <span class="device-tag">EDA</span>
+                              <span class="device-tag">PPG</span>
+                              <span class="device-tag">Skin Temp</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="device-card">
+                          <div class="device-card__thumb" data-device="ring">
+                            <img src="./assets/homepage/tau-ring.png" alt="" onerror="this.style.display='none'">
+                          </div>
+                          <div class="device-card__body">
+                            <div class="device-card__name"><a class="device-card__link" href="https://arxiv.org/abs/2505.04172" target="_blank" rel="noopener">Smart Ring</a></div>
+                            <div class="device-card__tags">
+                              <span class="device-tag">PPG</span>
+                              <span class="device-tag">Sleep</span>
+                              <span class="device-tag">Skin Temp</span>
+                            </div>
+                          </div>
+                        </div>
+                      </aside>
+
+                      <!-- RIGHT: synchronized timeline (populated from real P33 data) -->
+                      <section class="timeline" data-p33-timeline style="--marker-u: 0.1837">
+                        <!-- draggable vertical marker w/ callout -->
+                        <div class="timeline__marker" data-p33-marker role="slider" tabindex="0" aria-label="Timeline scrubber" aria-valuemin="0" aria-valuemax="100" aria-valuenow="18">
+                          <div class="timeline__marker-callout" data-p33-callout>
+                            <span class="callout__tag" data-p33-callout-tag>Precious Memory · 04:16</span>
+                            <span class="callout__quote" data-p33-callout-quote>"Take a photo of the puppies crowding around"</span>
+                          </div>
+                          <div class="timeline__marker-line"></div>
+                          <div class="timeline__marker-knob" aria-hidden="true"></div>
+                        </div>
+
+                        <!-- Video -->
+                        <div class="track track--video">
+                          <div class="track__label">Video</div>
+                          <div class="track__viz track__viz--video">
+                            <div class="filmstrip" data-p33-filmstrip>
+                              <div class="filmstrip__frame"><img src="./assets/homepage/page2_page3_video_frames/video_10315_11708_01.jpg" alt="Petting white puppy" decoding="async" /><span class="filmstrip__time">00:35</span></div>
+                              <div class="filmstrip__frame"><img src="./assets/homepage/page2_page3_video_frames/video_10315_11708_04.jpg" alt="Puppies crowding around for treats" decoding="async" /><span class="filmstrip__time">04:04</span></div>
+                              <div class="filmstrip__frame"><img src="./assets/homepage/page2_page3_video_frames/video_10315_11708_07.jpg" alt="Shiba Inu sitting on wooden stool" decoding="async" /><span class="filmstrip__time">07:33</span></div>
+                              <div class="filmstrip__frame"><img src="./assets/homepage/page2_page3_video_frames/video_10315_11708_09.jpg" alt="Pets roaming across cafe floor" decoding="async" /><span class="filmstrip__time">09:52</span></div>
+                              <div class="filmstrip__frame"><img src="./assets/homepage/page2_page3_video_frames/video_10315_11708_12.jpg" alt="Two Shiba Inus after scuffle" decoding="async" /><span class="filmstrip__time">13:21</span></div>
+                              <div class="filmstrip__frame"><img src="./assets/homepage/page2_page3_video_frames/video_10315_11708_15.jpg" alt="Ragdoll cat resting on stool" decoding="async" /><span class="filmstrip__time">16:50</span></div>
+                              <div class="filmstrip__frame"><img src="./assets/homepage/page2_page3_video_frames/video_10315_11708_18.jpg" alt="Standing view of pets resting" decoding="async" /><span class="filmstrip__time">20:19</span></div>
+                              <div class="filmstrip__frame"><img src="./assets/homepage/page2_page3_video_frames/video_10315_11708_20.jpg" alt="Puppy sleeping on wooden bench" decoding="async" /><span class="filmstrip__time">22:38</span></div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Audio -->
+                        <div class="track track--audio">
+                          <div class="track__label">Audio</div>
+                          <div class="track__viz">
+                            <svg class="wave" data-p33-audio viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true">
+                              <g fill="#9ad8ff"></g>
+                            </svg>
+                          </div>
+                        </div>
+
+                        <!-- Gaze -->
+                        <div class="track">
+                          <div class="track__label">Gaze</div>
+                          <div class="track__viz">
+                            <span class="track__unit">deg</span>
+                            <svg class="plot" data-p33-gaze viewBox="0 0 600 50" preserveAspectRatio="none" aria-hidden="true"></svg>
+                          </div>
+                        </div>
+
+                        <!-- Motion (IMU) -->
+                        <div class="track">
+                          <div class="track__label">Motion (IMU)</div>
+                          <div class="track__viz">
+                            <span class="track__unit">m/s²</span>
+                            <svg class="plot" data-p33-imu viewBox="0 0 600 50" preserveAspectRatio="none" aria-hidden="true"></svg>
+                          </div>
+                        </div>
+
+                        <!-- Physio: top lane = Dual Watch/Strap HR, bottom lane = EDA + Skin Temp -->
+                        <div class="track track--physio">
+                          <div class="track__label">Physio</div>
+                          <div class="track__viz track__viz--physio">
+                            <div class="physio-lane">
+                              <span class="track__unit">HR · 73–103 bpm</span>
+                              <svg class="plot" data-p33-hr viewBox="0 0 600 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+                            </div>
+                            <div class="physio-lane physio-lane--bottom">
+                              <span class="track__unit">EDA · 27.9–28.8 °C</span>
+                              <svg class="plot" data-p33-eda-temp viewBox="0 0 600 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Annotation -->
+                        <div class="track track--annotation">
+                          <div class="track__label">Annotation</div>
+                          <div class="track__viz">
+                            <div class="annobar" data-p33-annobar></div>
+                          </div>
+                        </div>
+
+                        <!-- legend -->
+                        <div class="timeline__legend">
+                          <span class="legend-chip"><i style="background:#ff7ab8"></i>Watch HR</span>
+                          <span class="legend-chip"><i style="background:#ffd47a"></i>Strap HR</span>
+                          <span class="legend-chip"><i style="background:#ff9e5e"></i>Skin Temp</span>
+                          <span class="legend-chip"><i style="background:#7ad7ff"></i>EDA</span>
+                          <span class="legend-chip"><i style="background:#62e3ff"></i>Gaze Azimuth</span>
+                          <span class="legend-chip"><i style="background:#c39bff"></i>Gaze Elevation</span>
+                          <span class="legend-chip"><i style="background:#ff8aa3"></i>IMU x</span>
+                          <span class="legend-chip"><i style="background:#7be0a8"></i>IMU y</span>
+                          <span class="legend-chip"><i style="background:#e8c76b"></i>IMU z</span>
+                        </div>
+                      </section>
+                    </div>
+                  </div>
+                </div>
               </article>
               <article class="slide" data-slide="3">
                 <div class="slide-placeholder">Slide 04 — coming soon</div>
@@ -930,9 +1120,10 @@
     <!-- ===================== GSAP + ScrollTrigger ===================== -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-    <script src="./assets/data/hero-icons.js"></script>
-    <script src="./assets/data/hero-cards.js"></script>
-    <script src="./assets/js/main.js"></script>
-    <script src="./assets/js/contrib.js"></script>
+    <script src="./assets/data/hero-icons.js?v=20261202"></script>
+    <script src="./assets/data/hero-cards.js?v=20261202"></script>
+    <script src="./assets/data/feature2-p33.js?v=20261202"></script>
+    <script src="./assets/js/main.js?v=20261202"></script>
+    <script src="./assets/js/contrib.js?v=20261202"></script>
   </body>
 </html>

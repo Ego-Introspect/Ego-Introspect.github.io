@@ -9,6 +9,8 @@
  *   - After pin releases, every [data-snap] section snaps to the viewport.
  */
 (function () {
+  setupFeature2Wave();
+
   if (typeof window.gsap === "undefined" || typeof window.ScrollTrigger === "undefined") {
     return;
   }
@@ -343,6 +345,320 @@
    * A short horizontal offset is added at each endpoint so the curve doesn't
    * literally touch the element — it visually "emerges" from the edge.
    */
+  function setupFeature2Wave() {
+    const data = window.FEATURE2_P33;
+    const root = document.querySelector("[data-p33-timeline]");
+    if (!data || !root) return;
+
+    // 1. Video filmstrip (8 synchronized frames across 10315s–11708s)
+    const strip = root.querySelector("[data-p33-filmstrip]");
+    if (strip && Array.isArray(data.frames)) {
+      strip.innerHTML = data.frames
+        .map(
+          (f) =>
+            `<div class="filmstrip__frame">` +
+            `<img src="${escapeHtml(f.src)}" alt="${escapeHtml(f.alt || "")}" decoding="async" />` +
+            `<span class="filmstrip__time">${escapeHtml(f.time)}</span>` +
+            `</div>`
+        )
+        .join("");
+    }
+
+    // 2. Real audio amplitude envelope
+    const audioSvg = root.querySelector("[data-p33-audio] g");
+    if (audioSvg && Array.isArray(data.audio)) {
+      const arr = data.audio;
+      const W = 600;
+      const step = W / arr.length;
+      let bars = "";
+      for (let i = 0; i < arr.length; i++) {
+        const h = Math.max(2.2, arr[i] * 34);
+        const y = 20 - h / 2;
+        const x = i * step;
+        bars += `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${(step * 0.58).toFixed(2)}" height="${h.toFixed(2)}" rx="0.7"/>`;
+      }
+      audioSvg.innerHTML = bars;
+    }
+
+    // Helper to build SVG path from array mapped to [yTop..yBot]
+    function buildPath(values, minV, maxV, W, yTop, yBot) {
+      const n = values.length;
+      if (!n) return "";
+      const span = maxV - minV || 1;
+      let d = "";
+      for (let i = 0; i < n; i++) {
+        const x = (i / (n - 1)) * W;
+        const t = Math.max(0, Math.min(1, (values[i] - minV) / span));
+        const y = yBot - t * (yBot - yTop);
+        d += (i === 0 ? "M" : "L") + x.toFixed(2) + "," + y.toFixed(2);
+      }
+      return d;
+    }
+
+    // 3. Gaze (Azimuth & Elevation in degrees)
+    const gazeSvg = root.querySelector("[data-p33-gaze]");
+    if (gazeSvg && data.gaze) {
+      const pAz = buildPath(data.gaze.azimuthDeg, -32, 32, 600, 5, 45);
+      const pEl = buildPath(data.gaze.elevationDeg, -32, 32, 600, 5, 45);
+      gazeSvg.innerHTML =
+        `<line x1="0" y1="25" x2="600" y2="25" stroke="rgba(180,190,240,0.08)" stroke-width="1" vector-effect="non-scaling-stroke"/>` +
+        `<path d="${pAz}" fill="none" stroke="#62e3ff" stroke-width="1.35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>` +
+        `<path d="${pEl}" fill="none" stroke="#c39bff" stroke-width="1.35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+    }
+
+    // 4. Motion IMU (3-axis acceleration ax, ay, az in m/s^2)
+    const imuSvg = root.querySelector("[data-p33-imu]");
+    if (imuSvg && data.imu) {
+      const pX = buildPath(data.imu.ax, -10.5, 10.5, 600, 4, 46);
+      const pY = buildPath(data.imu.ay, -10.5, 10.5, 600, 4, 46);
+      const pZ = buildPath(data.imu.az, -10.5, 10.5, 600, 4, 46);
+      imuSvg.innerHTML =
+        `<path d="${pX}" fill="none" stroke="#ff8aa3" stroke-width="1.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>` +
+        `<path d="${pY}" fill="none" stroke="#7be0a8" stroke-width="1.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>` +
+        `<path d="${pZ}" fill="none" stroke="#e8c76b" stroke-width="1.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+    }
+
+    // 5a. Physio top lane: Apple Watch HR + Physiological Strap HR on shared [70..105] bpm axis
+    const hrSvg = root.querySelector("[data-p33-hr]");
+    if (hrSvg && data.physio) {
+      const pWatch = buildPath(data.physio.watchHrBpm, 70, 105, 600, 5, 39);
+      const pStrap = buildPath(data.physio.strapHrBpm, 70, 105, 600, 5, 39);
+      hrSvg.innerHTML =
+        `<path d="${pStrap}" fill="none" stroke="#ffd47a" stroke-width="1.45" stroke-linejoin="round" stroke-opacity="0.92" vector-effect="non-scaling-stroke"/>` +
+        `<path d="${pWatch}" fill="none" stroke="#ff7ab8" stroke-width="1.55" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+    }
+
+    // 5b. Physio bottom lane: EDA (with soft area fill) + Skin Temperature
+    const edaTempSvg = root.querySelector("[data-p33-eda-temp]");
+    if (edaTempSvg && data.physio) {
+      const pEda = buildPath(data.physio.edaUs, 0.0, 0.068, 600, 6, 40);
+      const pTemp = buildPath(data.physio.skinTempC, 27.8, 28.9, 600, 7, 39);
+      const pEdaArea = pEda ? `${pEda}L600,44L0,44Z` : "";
+      edaTempSvg.innerHTML =
+        `<defs><linearGradient id="p33EdaFill" x1="0" y1="0" x2="0" y2="1">` +
+        `<stop offset="0%" stop-color="#7ad7ff" stop-opacity="0.26"/>` +
+        `<stop offset="100%" stop-color="#7ad7ff" stop-opacity="0.0"/>` +
+        `</linearGradient></defs>` +
+        (pEdaArea ? `<path d="${pEdaArea}" fill="url(#p33EdaFill)"/>` : "") +
+        `<path d="${pEda}" fill="none" stroke="#7ad7ff" stroke-width="1.35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>` +
+        `<path d="${pTemp}" fill="none" stroke="#ff9e5e" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+    }
+
+    // 6. Annotation segments + discrete moment pins + interactive draggable scrubber
+    const annobar = root.querySelector("[data-p33-annobar]");
+    const annotations = Array.isArray(data.annotations) ? data.annotations : [];
+    const markers = Array.isArray(data.markers) ? data.markers : [];
+
+    if (annobar) {
+      const segsHtml = annotations
+        .map((a, idx) => {
+          const left = (a.startU * 100).toFixed(2);
+          const width = ((a.endU - a.startU) * 100).toFixed(2);
+          const cls = `annobar__seg annobar__seg--${escapeHtml(a.kind || "felt")}`;
+          return (
+            `<span class="${cls}" data-seg-idx="${idx}" style="left:${left}%;width:${width}%" title="${escapeHtml(a.detail || a.label)}">` +
+            `<span>${escapeHtml(a.label)}</span>` +
+            `</span>`
+          );
+        })
+        .join("");
+
+      const pinsHtml = markers
+        .map((m, idx) => {
+          const left = (m.u * 100).toFixed(2);
+          return `<span class="annobar__pin" data-pin-idx="${idx}" style="left:${left}%" title="${escapeHtml((m.tag ? m.tag + " — " : "") + m.quote)}"></span>`;
+        })
+        .join("");
+
+      annobar.innerHTML = segsHtml + pinsHtml;
+    }
+
+    const markerEl = root.querySelector("[data-p33-marker]");
+    const calloutEl = root.querySelector("[data-p33-callout]");
+    const calloutTagEl = root.querySelector("[data-p33-callout-tag]");
+    const calloutQuoteEl = root.querySelector("[data-p33-callout-quote]");
+    const frameEls = Array.from(root.querySelectorAll(".filmstrip__frame"));
+    const segEls = Array.from(root.querySelectorAll(".annobar__seg"));
+    const pinEls = Array.from(root.querySelectorAll(".annobar__pin"));
+    const refViz = root.querySelector(".track__viz");
+    const durationSec = Number(data.durationSec) || 1393;
+
+    function formatRelTime(u) {
+      const sec = Math.max(0, Math.round(u * durationSec));
+      const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+      const ss = String(sec % 60).padStart(2, "0");
+      return `${mm}:${ss}`;
+    }
+
+    function sampleAt(arr, u) {
+      if (!Array.isArray(arr) || !arr.length) return null;
+      const idx = Math.max(0, Math.min(arr.length - 1, Math.round(u * (arr.length - 1))));
+      return arr[idx];
+    }
+
+    function resolveAnnotationAt(u) {
+      // 1) Prioritize nearby discrete in-situ marker pin (within ±2.2% of timeline)
+      let bestPinIdx = -1;
+      let bestDist = 0.022;
+      for (let i = 0; i < markers.length; i++) {
+        const d = Math.abs(markers[i].u - u);
+        if (d <= bestDist) {
+          bestDist = d;
+          bestPinIdx = i;
+        }
+      }
+      if (bestPinIdx !== -1) {
+        const m = markers[bestPinIdx];
+        return {
+          tag: m.tag || formatRelTime(u),
+          quote: m.quote,
+          pinIdx: bestPinIdx,
+        };
+      }
+
+      // 2) Check interval annotation segment containing u
+      for (let i = 0; i < annotations.length; i++) {
+        const a = annotations[i];
+        if (u >= a.startU && u <= a.endU) {
+          return {
+            tag: `${a.tag || "Annotated"} · ${formatRelTime(u)}`,
+            quote: a.quote || a.label,
+            pinIdx: -1,
+          };
+        }
+      }
+
+      // 3) Unmarked daily-routine gap: show live synchronized HR & Skin Temp at u
+      const hr = data.physio ? sampleAt(data.physio.watchHrBpm, u) : null;
+      const temp = data.physio ? sampleAt(data.physio.skinTempC, u) : null;
+      const stats =
+        hr !== null && temp !== null
+          ? `Watch ${Math.round(hr)} bpm · ${temp.toFixed(1)} °C`
+          : "Unmarked routine";
+      return {
+        tag: `Unmarked · ${formatRelTime(u)}`,
+        quote: `Calm routine between events (${stats})`,
+        pinIdx: -1,
+      };
+    }
+
+    function clampCalloutWithinTrack(u) {
+      if (!calloutEl || !refViz) return;
+      const trackW = refViz.clientWidth;
+      const calloutW = calloutEl.offsetWidth;
+      if (!trackW || !calloutW) return;
+      const anchorX = u * trackW;
+      let shiftPx = -calloutW / 2;
+      if (anchorX + shiftPx < 0) {
+        shiftPx = -anchorX;
+      } else if (anchorX + shiftPx + calloutW > trackW) {
+        shiftPx = trackW - calloutW - anchorX;
+      }
+      calloutEl.style.setProperty("--callout-shift", `${shiftPx.toFixed(1)}px`);
+    }
+
+    let currentU = markers.length > 1 ? markers[1].u : 0.1837;
+
+    function setScrubberU(rawU, allowSnap) {
+      let u = Math.max(0, Math.min(1, rawU));
+
+      // Gentle magnetic snap onto discrete pins when dragging close (±0.9%)
+      if (allowSnap) {
+        for (let i = 0; i < markers.length; i++) {
+          if (Math.abs(markers[i].u - u) < 0.009) {
+            u = markers[i].u;
+            break;
+          }
+        }
+      }
+
+      currentU = u;
+      root.style.setProperty("--marker-u", u.toFixed(4));
+      if (markerEl) {
+        markerEl.setAttribute("aria-valuenow", String(Math.round(u * 100)));
+      }
+
+      const info = resolveAnnotationAt(u);
+      if (calloutTagEl) calloutTagEl.textContent = info.tag;
+      if (calloutQuoteEl) calloutQuoteEl.textContent = info.quote;
+
+      // Highlight corresponding video frame & active annotation segment/pin
+      const activeFrameIdx = Math.min(frameEls.length - 1, Math.floor(u * frameEls.length));
+      frameEls.forEach((el, idx) => el.classList.toggle("is-active", idx === activeFrameIdx));
+      segEls.forEach((el, idx) => {
+        const a = annotations[idx];
+        el.classList.toggle("is-active", Boolean(a && u >= a.startU && u <= a.endU));
+      });
+      pinEls.forEach((el, idx) => el.classList.toggle("is-active", idx === info.pinIdx));
+
+      clampCalloutWithinTrack(u);
+    }
+
+    function clientXToU(clientX) {
+      if (!refViz) return currentU;
+      const rect = refViz.getBoundingClientRect();
+      if (!rect.width) return currentU;
+      return (clientX - rect.left) / rect.width;
+    }
+
+    let isDragging = false;
+
+    function onPointerDown(e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      e.stopPropagation();
+      // Clicking directly on an event pin jumps cleanly without magnetic offset
+      const pinTarget = e.target && e.target.closest ? e.target.closest("[data-pin-idx]") : null;
+      isDragging = true;
+      root.classList.add("is-scrubbing");
+      if (pinTarget) {
+        const idx = Number(pinTarget.getAttribute("data-pin-idx"));
+        if (!Number.isNaN(idx) && markers[idx]) {
+          setScrubberU(markers[idx].u, false);
+        }
+      } else if (!e.target.closest || !e.target.closest("[data-p33-marker]")) {
+        setScrubberU(clientXToU(e.clientX), true);
+      }
+      if (markerEl && markerEl.focus) markerEl.focus({ preventScroll: true });
+    }
+
+    function onPointerMove(e) {
+      if (!isDragging) return;
+      e.preventDefault();
+      setScrubberU(clientXToU(e.clientX), true);
+    }
+
+    function onPointerUp() {
+      if (!isDragging) return;
+      isDragging = false;
+      root.classList.remove("is-scrubbing");
+    }
+
+    if (markerEl) {
+      markerEl.addEventListener("pointerdown", onPointerDown);
+      markerEl.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          setScrubberU(currentU - 0.02, false);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          setScrubberU(currentU + 0.02, false);
+        }
+      });
+    }
+
+    root.querySelectorAll(".track__viz").forEach((viz) => {
+      viz.addEventListener("pointerdown", onPointerDown);
+    });
+
+    window.addEventListener("pointermove", onPointerMove, { passive: false });
+    window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("pointercancel", onPointerUp);
+    window.addEventListener("resize", () => clampCalloutWithinTrack(currentU));
+    window.addEventListener("load", () => clampCalloutWithinTrack(currentU));
+
+    setScrubberU(currentU, false);
+  }
+
   function setupFeature1Arrows() {
     const wrap = document.querySelector(".feature1__columns");
     if (!wrap) return;
