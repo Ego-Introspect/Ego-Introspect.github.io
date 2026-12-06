@@ -10,6 +10,7 @@
  */
 (function () {
   setupFeature2Wave();
+  setupFeature3Scenarios();
 
   if (typeof window.gsap === "undefined" || typeof window.ScrollTrigger === "undefined") {
     return;
@@ -657,6 +658,231 @@
     window.addEventListener("load", () => clampCalloutWithinTrack(currentU));
 
     setScrubberU(currentU, false);
+  }
+
+  /**
+   * Slide 3 (Feature 03) — "Captured in User-Chosen Daily Scenarios"
+   * Left: chronological participant chains (P01–P04).
+   * Right: expandable semantic cluster showing how a chosen scene appears across participants.
+   */
+  function setupFeature3Scenarios() {
+    const cfg = window.FEATURE3_SCENARIOS;
+    const root = document.querySelector("[data-feature3]");
+    if (!cfg || !root) return;
+
+    const stageEl = root.querySelector("[data-f3-stage]");
+    const pillsEl = root.querySelector("[data-f3-pills]");
+    const matrixEl = root.querySelector("[data-f3-matrix]");
+    const rightTitleEl = root.querySelector("[data-f3-right-title]");
+    const badgeEl = root.querySelector("[data-f3-badge]");
+    const closeBtn = root.querySelector("[data-f3-close]");
+    const hullSvg = root.querySelector("[data-f3-hull]");
+    const clusterCardsEl = root.querySelector("[data-f3-cluster-cards]");
+    const captionEl = root.querySelector("[data-f3-caption]");
+
+    const sceneMap = {};
+    (cfg.scenes || []).forEach((s) => {
+      sceneMap[s.id] = s;
+    });
+
+    // 1. Render filter pills ("All" + shared multi-participant scenes)
+    if (pillsEl) {
+      const allBtn = `<button class="f3-pill" type="button" data-f3-pill="All">All</button>`;
+      const sceneBtns = (cfg.scenes || [])
+        .filter((s) => s.inFilterBar !== false)
+        .map(
+          (s) =>
+            `<button class="f3-pill" type="button" data-f3-pill="${escapeHtml(s.id)}" title="${escapeHtml(s.official || s.label)}" style="--pill-accent:${escapeHtml(s.accent)}">${escapeHtml(s.label)}</button>`
+        )
+        .join("");
+      pillsEl.innerHTML = allBtn + sceneBtns;
+    }
+
+    // 2. Render participant chronological activity chains
+    const arrowSvg =
+      `<span class="f3-arrow" aria-hidden="true">` +
+      `<svg viewBox="0 0 28 12" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">` +
+      `<line x1="2" y1="6" x2="21" y2="6" stroke-dasharray="2.5 3" />` +
+      `<polyline points="19 2.5 24 6 19 9.5" />` +
+      `</svg>` +
+      `</span>`;
+
+    if (matrixEl && Array.isArray(cfg.participants)) {
+      matrixEl.style.setProperty("--f3-rows", String(cfg.participants.length));
+      matrixEl.innerHTML = cfg.participants
+        .map((p) => {
+          const cardsHtml = (p.segments || [])
+            .map((seg, idx) => {
+              const sInfo = sceneMap[seg.scene] || { accent: "#2ee6b8", glow: "rgba(46,230,184,0.22)", label: seg.scene };
+              const fullTitle = `${p.id} · ${sInfo.official || sInfo.label} (${seg.sub || ""})`;
+              const card =
+                `<button class="f3-card" type="button" data-f3-card data-pid="${escapeHtml(p.id)}" data-scene="${escapeHtml(seg.scene)}" ` +
+                `title="${escapeHtml(fullTitle)}" ` +
+                `style="--card-accent:${escapeHtml(sInfo.accent)};--card-glow:${escapeHtml(sInfo.glow)}" ` +
+                `aria-label="${escapeHtml(fullTitle)}">` +
+                `<span class="f3-card__corner f3-card__corner--tl" aria-hidden="true"></span>` +
+                `<span class="f3-card__corner f3-card__corner--tr" aria-hidden="true"></span>` +
+                `<span class="f3-card__corner f3-card__corner--bl" aria-hidden="true"></span>` +
+                `<span class="f3-card__corner f3-card__corner--br" aria-hidden="true"></span>` +
+                `<span class="f3-card__inner">` +
+                `<span class="f3-card__media"><img src="${escapeHtml(seg.image)}" alt="${escapeHtml(seg.sub || seg.scene)}" decoding="async" /></span>` +
+                `<span class="f3-card__bar"><i class="f3-dot" style="--dot:${escapeHtml(sInfo.accent)}"></i><span>${escapeHtml(sInfo.label)}</span></span>` +
+                `</span>` +
+                `</button>`;
+              return (idx > 0 ? arrowSvg : "") + card;
+            })
+            .join("");
+          return `<div class="f3-row"><span class="f3-row__pid">${escapeHtml(p.id)}</span>${cardsHtml}</div>`;
+        })
+        .join("");
+    }
+
+    const pillEls = Array.from(root.querySelectorAll("[data-f3-pill]"));
+    const cardEls = Array.from(root.querySelectorAll("[data-f3-card]"));
+
+    function renderOrganicHull(count, accent) {
+      if (!hullSvg) return;
+      // Organic amoeba-like semantic cluster contours wrapping 3-card, 2-card, or 1-card layouts
+      let outerPath, innerPath;
+      if (count >= 3) {
+        outerPath = "M 54 18 C 138 -4, 245 14, 266 78 C 282 126, 354 132, 348 206 C 342 276, 276 286, 258 328 C 236 376, 86 382, 42 344 C -2 306, 28 232, 34 182 C 40 132, -12 36, 54 18 Z";
+        innerPath = "M 72 36 C 142 18, 226 34, 244 88 C 258 130, 326 142, 320 204 C 314 262, 258 272, 240 308 C 220 350, 98 356, 60 324 C 24 292, 52 228, 56 182 C 60 136, 16 52, 72 36 Z";
+      } else if (count === 2) {
+        outerPath = "M 58 42 C 156 16, 246 42, 268 112 C 288 174, 348 188, 338 264 C 328 338, 206 364, 126 338 C 52 314, 78 242, 54 184 C 30 126, -14 62, 58 42 Z";
+        innerPath = "M 78 62 C 156 42, 228 64, 246 122 C 262 172, 318 192, 310 252 C 302 312, 202 334, 136 312 C 74 292, 96 232, 76 182 C 56 132, 18 78, 78 62 Z";
+      } else {
+        outerPath = "M 64 78 C 148 48, 262 56, 308 118 C 350 174, 334 256, 280 296 C 224 338, 102 336, 54 286 C 10 240, 8 100, 64 78 Z";
+        innerPath = "M 82 98 C 152 72, 248 78, 286 132 C 322 180, 308 246, 262 280 C 214 314, 114 312, 74 270 C 36 230, 34 116, 82 98 Z";
+      }
+
+      hullSvg.innerHTML =
+        `<path d="${outerPath}" fill="none" stroke="${escapeHtml(accent)}" stroke-opacity="0.32" stroke-width="1.2" vector-effect="non-scaling-stroke" />` +
+        `<path d="${innerPath}" fill="${escapeHtml(accent)}" fill-opacity="0.04" stroke="${escapeHtml(accent)}" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="4 5" vector-effect="non-scaling-stroke" />`;
+    }
+
+    let activeScene = cfg.defaultScene || null;
+
+    function selectScene(sceneId) {
+      // Clicking the already-active scene card/pill keeps or toggles; "All" / null collapses
+      activeScene = sceneId && sceneId !== "All" ? sceneId : null;
+
+      pillEls.forEach((btn) => {
+        const id = btn.getAttribute("data-f3-pill");
+        btn.classList.toggle("is-active", activeScene ? id === activeScene : id === "All");
+      });
+
+      if (!activeScene) {
+        if (stageEl) stageEl.classList.add("is-collapsed");
+        if (matrixEl) matrixEl.classList.remove("has-selection");
+        cardEls.forEach((el) => el.classList.remove("is-matched", "is-peer-hover"));
+        if (captionEl) {
+          captionEl.innerHTML = "Recorded segments in sequence &middot; Click any scene card to expand its shared cluster";
+        }
+        return;
+      }
+
+      const sInfo = sceneMap[activeScene] || { label: activeScene, official: activeScene, accent: "#2ee6b8", glow: "rgba(46,230,184,0.22)" };
+      root.style.setProperty("--scene-accent", sInfo.accent);
+      root.style.setProperty("--scene-glow", sInfo.glow);
+
+      if (stageEl) stageEl.classList.remove("is-collapsed");
+      if (matrixEl) matrixEl.classList.add("has-selection");
+      if (captionEl) {
+        captionEl.innerHTML = "Recorded segments in sequence &middot; Gaps omitted";
+      }
+
+      cardEls.forEach((el) => {
+        el.classList.toggle("is-matched", el.getAttribute("data-scene") === activeScene);
+        el.classList.remove("is-peer-hover");
+      });
+
+      // Gather matching segments across participants
+      const matches = [];
+      (cfg.participants || []).forEach((p) => {
+        (p.segments || []).forEach((seg) => {
+          if (seg.scene === activeScene) {
+            matches.push({ pid: p.id, sub: seg.sub || sInfo.label, image: seg.image });
+          }
+        });
+      });
+
+      if (rightTitleEl) {
+        rightTitleEl.textContent =
+          matches.length > 1 ? `${sInfo.label} across participants` : `${sInfo.label} (${matches[0] ? matches[0].pid : ""})`;
+      }
+      if (badgeEl) {
+        badgeEl.textContent = sInfo.official || sInfo.label;
+        badgeEl.title = sInfo.official || sInfo.label;
+      }
+
+      const slotPrefix = matches.length >= 3 ? "3" : matches.length === 2 ? "2" : "1";
+      renderOrganicHull(matches.length, sInfo.accent);
+
+      if (clusterCardsEl) {
+        clusterCardsEl.innerHTML = matches
+          .slice(0, 3)
+          .map(
+            (m, idx) =>
+              `<div class="f3-ccard" data-ccard-pid="${escapeHtml(m.pid)}" data-slot="${slotPrefix}-${idx}" style="--delay:${idx * 55}ms">` +
+              `<img src="${escapeHtml(m.image)}" alt="${escapeHtml(m.pid)} ${escapeHtml(m.sub)}" decoding="async" />` +
+              `<span class="f3-ccard__pid">${escapeHtml(m.pid)}</span>` +
+              `<span class="f3-ccard__sub"><i class="f3-dot" style="--dot:${escapeHtml(sInfo.accent)}"></i>${escapeHtml(m.sub)}</span>` +
+              `</div>`
+          )
+          .join("");
+
+        // Two-way hover highlight between cluster cards and left participant chain cards
+        clusterCardsEl.querySelectorAll("[data-ccard-pid]").forEach((cc) => {
+          const pid = cc.getAttribute("data-ccard-pid");
+          cc.addEventListener("mouseenter", () => {
+            cardEls.forEach((c) => {
+              if (c.getAttribute("data-pid") === pid && c.getAttribute("data-scene") === activeScene) {
+                c.classList.add("is-peer-hover");
+              }
+            });
+          });
+          cc.addEventListener("mouseleave", () => {
+            cardEls.forEach((c) => c.classList.remove("is-peer-hover"));
+          });
+        });
+      }
+    }
+
+    // Wire clicks on pills, routine cards, and close button
+    pillEls.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-f3-pill");
+        if (id && id === activeScene) {
+          selectScene(null);
+        } else {
+          selectScene(id);
+        }
+      });
+    });
+
+    cardEls.forEach((card) => {
+      card.addEventListener("click", () => {
+        const sc = card.getAttribute("data-scene");
+        selectScene(sc);
+      });
+      card.addEventListener("mouseenter", () => {
+        if (!activeScene || card.getAttribute("data-scene") !== activeScene || !clusterCardsEl) return;
+        const pid = card.getAttribute("data-pid");
+        clusterCardsEl.querySelectorAll("[data-ccard-pid]").forEach((cc) => {
+          cc.classList.toggle("is-peer-hover", cc.getAttribute("data-ccard-pid") === pid);
+        });
+      });
+      card.addEventListener("mouseleave", () => {
+        if (!clusterCardsEl) return;
+        clusterCardsEl.querySelectorAll("[data-ccard-pid]").forEach((cc) => cc.classList.remove("is-peer-hover"));
+      });
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => selectScene(null));
+    }
+
+    selectScene(activeScene);
   }
 
   function setupFeature1Arrows() {

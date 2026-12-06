@@ -448,9 +448,9 @@ main {
   position: relative;
   height: 100vh;
   display: grid;
-  grid-template-rows: 1fr auto;
-  padding: 96px 0 34px;
-  gap: 22px;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding: clamp(66px, 8vh, 92px) 0 clamp(16px, 2.5vh, 30px);
+  gap: clamp(8px, 1.4vh, 20px);
 }
 
 .features__viewport {
@@ -1013,24 +1013,28 @@ main {
 .feature1 {
   width: 100%;
   height: 100%;
-  max-width: 1440px;
+  max-width: 1480px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(18px, 2.2vh, 36px);
-  padding: 0 clamp(28px, 3.4vw, 64px);
+  gap: clamp(10px, 1.6vh, 26px);
+  padding: 0 clamp(68px, 6vw, 108px);
   box-sizing: border-box;
+  min-height: 0;
 }
 
-.feature1__header { text-align: center; }
+.feature1__header {
+  text-align: center;
+  flex: 0 0 auto;
+}
 
 .feature1__title {
-  font-size: clamp(26px, 2.8vw, 48px);
+  font-size: clamp(22px, min(2.6vw, 4.2vh), 46px);
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.06;
-  margin: 0 0 clamp(8px, 0.8vw, 16px);
+  margin: 0 0 clamp(4px, 0.65vh, 12px);
   background: linear-gradient(180deg, #ffffff 0%, #c3c6dc 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -1038,8 +1042,8 @@ main {
 }
 
 .feature1__subtitle {
-  font-size: clamp(12px, 0.95vw, 16px);
-  line-height: 1.55;
+  font-size: clamp(12px, min(0.95vw, 1.65vh), 16px);
+  line-height: 1.45;
   color: rgba(225, 222, 245, 0.7);
   max-width: 760px;
   margin: 0 auto;
@@ -1060,18 +1064,19 @@ main {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 0 clamp(28px, 3.4vw, 64px);
+  padding: 0 clamp(68px, 6vw, 108px);
   box-sizing: border-box;
+  min-height: 0;
 }
 
 .feature2__header { text-align: center; }
 
 .feature2__title {
-  font-size: clamp(26px, 2.8vw, 48px);
+  font-size: clamp(22px, min(2.6vw, 4.2vh), 46px);
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.06;
-  margin: 0 0 clamp(8px, 0.8vw, 16px);
+  margin: 0 0 clamp(4px, 0.65vh, 12px);
   background: linear-gradient(180deg, #ffffff 0%, #c3c6dc 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -1539,17 +1544,558 @@ main {
   display: inline-block;
 }
 
+/* ───────────────────── Slide 03 — Feature 03 (Daily Scenarios) ───────────────────── */
+.feature3 {
+  --scene-accent: #2ee6b8;
+  --scene-glow: rgba(46, 230, 184, 0.24);
+  width: 100%;
+  height: 100%;
+  max-width: 1460px;
+  margin: 0 auto;
+  padding: 0 clamp(68px, 6vw, 108px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(10px, 1.6vh, 22px);
+  min-height: 0;
+}
+
+.feature3__header {
+  text-align: center;
+  flex: 0 0 auto;
+}
+
+.feature3__title {
+  font-size: clamp(22px, min(2.6vw, 4.2vh), 46px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  margin: 0 0 clamp(4px, 0.65vh, 12px);
+  background: linear-gradient(180deg, #ffffff 0%, #c3c6dc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.feature3__subtitle {
+  font-size: clamp(12px, 0.98vw, 16px);
+  line-height: 1.5;
+  color: rgba(225, 222, 245, 0.74);
+  margin: 0 auto;
+}
+
+.feature3__mark {
+  color: #5ee7ff;
+  background: rgba(33, 193, 255, 0.14);
+  border: 1px solid rgba(72, 214, 255, 0.32);
+  padding: 2px 9px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+/* 2-col × 3-row stage so left matrix & right cluster panel align top-to-bottom */
+.feature3__stage {
+  width: 100%;
+  max-width: 1260px;
+  height: clamp(380px, 60vh, 560px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 31%);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  column-gap: clamp(20px, 2.2vw, 36px);
+  row-gap: clamp(8px, 1vh, 13px);
+  transition:
+    max-width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    grid-template-columns 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    column-gap 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.feature3__stage.is-collapsed {
+  max-width: 920px;
+  grid-template-columns: minmax(0, 1fr) 0%;
+  column-gap: 0px;
+}
+
+.feature3__left-head {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.feature3__right-head {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  overflow: hidden;
+  align-self: end;
+  transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.feature3__stage.is-collapsed .feature3__right-head {
+  opacity: 0;
+  transform: translateX(18px);
+  pointer-events: none;
+}
+
+.feature3__eyebrow {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  white-space: nowrap;
+}
+
+.feature3__eyebrow--cyan { color: #2fd4ff; }
+.feature3__eyebrow--violet { color: #d87cff; }
+
+.feature3__subhead {
+  font-size: clamp(15px, 1.25vw, 20px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #f4f5ff;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Filter pills */
+.feature3__pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.f3-pill {
+  appearance: none;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(215, 220, 245, 0.78);
+  background: rgba(24, 28, 54, 0.55);
+  border: 1px solid rgba(155, 165, 225, 0.18);
+  border-radius: 999px;
+  padding: 5px 13px;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.f3-pill:hover {
+  color: #ffffff;
+  border-color: rgba(185, 195, 245, 0.38);
+  background: rgba(38, 44, 80, 0.65);
+}
+
+.f3-pill.is-active {
+  color: var(--pill-accent, #5ee7ff);
+  background: color-mix(in srgb, var(--pill-accent, #2ee6b8) 16%, rgba(16, 22, 40, 0.85));
+  border-color: var(--pill-accent, #2ee6b8);
+  box-shadow: 0 0 14px -3px var(--pill-accent, rgba(46, 230, 184, 0.45));
+}
+
+/* Left participant chronological chains (dynamic row count via --f3-rows) */
+.feature3__matrix {
+  grid-column: 1;
+  grid-row: 2;
+  display: grid;
+  grid-template-rows: repeat(var(--f3-rows, 5), minmax(0, 1fr));
+  gap: clamp(7px, 0.9vh, 12px);
+  min-height: 0;
+}
+
+.f3-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 26px minmax(0, 1fr) 26px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 6px;
+  min-height: 0;
+}
+
+.f3-row__pid {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(205, 210, 240, 0.76);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.f3-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(175, 168, 225, 0.55);
+}
+
+.f3-arrow svg {
+  width: 24px;
+  height: 12px;
+}
+
+/* Individual scene card */
+.f3-card {
+  position: relative;
+  appearance: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: 11px;
+  background: rgba(20, 24, 48, 0.72);
+  border: 1px solid rgba(155, 165, 225, 0.16);
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  overflow: visible;
+  transition:
+    opacity 0.25s ease,
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.25s ease;
+}
+
+.f3-card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.f3-card__media {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.f3-card__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.f3-card:hover .f3-card__media img {
+  transform: scale(1.04);
+}
+
+.f3-card__bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: clamp(3px, 0.45vh, 5px) 9px;
+  background: rgba(15, 18, 36, 0.92);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: clamp(10px, min(0.8vw, 1.35vh), 11.5px);
+  font-weight: 500;
+  color: rgba(238, 240, 255, 0.9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.f3-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dot, #2ee6b8);
+  box-shadow: 0 0 6px var(--dot, #2ee6b8);
+  flex: 0 0 auto;
+}
+
+/* Dimmed non-matching cards when a scene filter is active */
+.feature3__matrix.has-selection .f3-card:not(.is-matched) {
+  opacity: 0.46;
+}
+
+.feature3__matrix.has-selection .f3-card:not(.is-matched):hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+  border-color: rgba(185, 195, 245, 0.36);
+}
+
+/* Highlighted matching cards + 4 outer corner brackets (Image 1 style) */
+.f3-card.is-matched {
+  border-color: var(--card-accent, var(--scene-accent));
+  box-shadow:
+    0 0 0 1px var(--card-accent, var(--scene-accent)),
+    0 8px 24px -6px var(--card-glow, var(--scene-glow));
+  z-index: 2;
+}
+
+.f3-card.is-matched.is-peer-hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 0 0 1.5px var(--card-accent, var(--scene-accent)),
+    0 0 24px var(--card-glow, var(--scene-glow));
+}
+
+.f3-card__corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--card-accent, var(--scene-accent));
+  border-style: solid;
+  border-width: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  filter: drop-shadow(0 0 5px var(--card-accent, var(--scene-accent)));
+}
+
+.f3-card__corner--tl {
+  top: -5px; left: -5px;
+  border-top-width: 2px; border-left-width: 2px;
+  border-top-left-radius: 6px;
+}
+.f3-card__corner--tr {
+  top: -5px; right: -5px;
+  border-top-width: 2px; border-right-width: 2px;
+  border-top-right-radius: 6px;
+}
+.f3-card__corner--bl {
+  bottom: -5px; left: -5px;
+  border-bottom-width: 2px; border-left-width: 2px;
+  border-bottom-left-radius: 6px;
+}
+.f3-card__corner--br {
+  bottom: -5px; right: -5px;
+  border-bottom-width: 2px; border-right-width: 2px;
+  border-bottom-right-radius: 6px;
+}
+
+.f3-card.is-matched .f3-card__corner {
+  opacity: 1;
+}
+
+.feature3__caption {
+  grid-column: 1;
+  grid-row: 3;
+  margin: 2px 0 0 40px;
+  text-align: center;
+  font-size: 11.5px;
+  color: rgba(190, 196, 230, 0.52);
+  letter-spacing: 0.01em;
+}
+
+/* ── Right Expandable Organic Cluster Panel (Image 2 style) ── */
+.f3-cluster {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 16px;
+  background:
+    radial-gradient(90% 80% at 50% 55%, var(--scene-glow), transparent 72%),
+    linear-gradient(180deg, rgba(20, 22, 46, 0.88), rgba(13, 15, 32, 0.94));
+  border: 1px solid rgba(155, 148, 230, 0.24);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.48);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition:
+    opacity 0.3s ease,
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.38s ease,
+    border-width 0.38s ease;
+}
+
+.feature3__stage.is-collapsed .f3-cluster {
+  opacity: 0;
+  transform: translateX(22px) scale(0.97);
+  padding-left: 0;
+  padding-right: 0;
+  border-width: 0;
+  pointer-events: none;
+}
+
+.f3-cluster__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 0 0 auto;
+  z-index: 4;
+}
+
+.f3-cluster__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--scene-accent);
+  background: color-mix(in srgb, var(--scene-accent) 14%, rgba(12, 18, 32, 0.85));
+  border: 1.2px solid var(--scene-accent);
+  box-shadow: 0 0 14px -4px var(--scene-accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(100% - 34px);
+}
+
+.f3-cluster__close {
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: rgba(205, 210, 240, 0.68);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+
+.f3-cluster__close:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.f3-cluster__close svg {
+  width: 15px;
+  height: 15px;
+}
+
+.f3-cluster__canvas {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  margin-top: 6px;
+}
+
+.f3-cluster__hull {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.f3-cluster__cards {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+@keyframes f3ClusterPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.93);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.f3-ccard {
+  position: absolute;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  background: #141830;
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.65),
+    0 2px 8px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  animation: f3ClusterPop 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--delay, 0ms);
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease,
+    box-shadow 0.24s ease;
+}
+
+.f3-ccard:hover,
+.f3-ccard.is-peer-hover {
+  z-index: 10 !important;
+  transform: translateY(-3px) scale(1.04);
+  border-color: var(--scene-accent);
+  box-shadow:
+    0 22px 44px rgba(0, 0, 0, 0.75),
+    0 0 18px -2px var(--scene-glow);
+}
+
+.f3-ccard img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.f3-ccard__pid {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  background: rgba(12, 14, 24, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.f3-ccard__sub {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 14px 10px 6px;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: rgba(242, 244, 255, 0.92);
+  background: linear-gradient(180deg, transparent 0%, rgba(10, 12, 24, 0.82) 100%);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Spatial stagger presets inside the organic cluster (matching Image 2) */
+.f3-ccard[data-slot="3-0"] { left: 4%;  top: 5%;    width: min(58%, 22vh); z-index: 2; }
+.f3-ccard[data-slot="3-1"] { right: 3%; top: 33%;   width: min(58%, 22vh); z-index: 3; }
+.f3-ccard[data-slot="3-2"] { left: 6%;  bottom: 5%; width: min(58%, 22vh); z-index: 4; }
+
+.f3-ccard[data-slot="2-0"] { left: 5%;  top: 13%;   width: min(62%, 25vh); z-index: 2; }
+.f3-ccard[data-slot="2-1"] { right: 4%; bottom: 13%; width: min(62%, 25vh); z-index: 3; }
+
+.f3-ccard[data-slot="1-0"] { left: 10%; top: 24%;   width: min(80%, 30vh); z-index: 2; }
+
 /* ── 3-column main row ── */
 .feature1__columns {
   position: relative;            /* anchor for the flow-svg overlay */
   display: grid;
-  /* L : M : R  →  change the LAST number to widen/narrow the right column.
-     1.4 was 1.0; the meaning cards are 3-segment (icon|body|caps) so they
-     need more room than the observer list. Bump it to 1.6 or 1.8 if the
-     "caps" chips still wrap awkwardly. */
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr) minmax(0, 1.5fr);
-  gap: clamp(20px, 2vw, 40px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) minmax(0, 1.55fr);
+  gap: clamp(14px, 1.8vw, 34px);
   align-items: center;
+  min-height: 0;
 }
 
 /* Flow arrows overlay — one SVG covering the entire columns row, behind
@@ -1575,7 +2121,7 @@ main {
 .feature1__col {
   display: flex;
   flex-direction: column;
-  gap: clamp(6px, 0.6vw, 10px);
+  gap: clamp(4px, 0.5vh, 8px);
 }
 
 .feature1__col-head {
@@ -1584,11 +2130,11 @@ main {
 }
 
 .feature1__col-eyebrow {
-  font-size: clamp(10px, 0.78vw, 13px);
+  font-size: clamp(9.5px, min(0.76vw, 1.35vh), 12.5px);
   font-weight: 600;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  margin-bottom: clamp(8px, 0.7vw, 14px);
+  margin-bottom: clamp(4px, 0.6vh, 10px);
 }
 
 .feature1__col--observer .feature1__col-eyebrow { color: #21c1ff; }
@@ -1596,17 +2142,17 @@ main {
 
 /* Main question now lives between eyebrow and subtitle (was after both) */
 .feature1__col-q {
-  font-size: clamp(17px, 1.5vw, 28px);
+  font-size: clamp(16px, min(1.45vw, 2.4vh), 26px);
   font-weight: 700;
   color: #ffffff;
-  margin: 0 0 clamp(4px, 0.35vw, 8px);
+  margin: 0 0 clamp(2px, 0.3vh, 6px);
   letter-spacing: -0.01em;
 }
 
 .feature1__col-sub {
-  font-size: clamp(11px, 0.82vw, 14px);
+  font-size: clamp(10.5px, min(0.8vw, 1.4vh), 13.5px);
   color: rgba(225, 222, 245, 0.5);
-  margin-bottom: clamp(14px, 1.2vw, 22px);
+  margin-bottom: clamp(8px, 1.1vh, 16px);
 }
 
 /* Left column: observer list. Each entry is a soft dark card with a
@@ -1617,14 +2163,14 @@ main {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: clamp(8px, 0.8vw, 14px);
+  gap: clamp(6px, 0.85vh, 12px);
 }
 
 .obs-item {
   display: flex;
-  gap: clamp(12px, 1vw, 18px);
+  gap: clamp(10px, 0.95vw, 16px);
   align-items: center;
-  padding: clamp(12px, 1.1vw, 18px) clamp(14px, 1.2vw, 22px);
+  padding: clamp(8px, 1.05vh, 15px) clamp(12px, 1.1vw, 20px);
   border-radius: 12px;
   background: rgba(15, 12, 38, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.05);
@@ -1632,8 +2178,8 @@ main {
 }
 
 .obs-item__icon {
-  width:  clamp(36px, 2.8vw, 48px);
-  height: clamp(36px, 2.8vw, 48px);
+  width:  clamp(32px, min(2.6vw, 4.2vh), 46px);
+  height: clamp(32px, min(2.6vw, 4.2vh), 46px);
   border-radius: 10px;
   display: grid;
   place-items: center;
@@ -1653,14 +2199,14 @@ main {
 }
 
 .obs-item__label {
-  font-size: clamp(14px, 1.1vw, 18px);
+  font-size: clamp(13px, min(1.05vw, 1.8vh), 17px);
   font-weight: 600;
   color: #ffffff;
   line-height: 1.2;
 }
 
 .obs-item__examples {
-  font-size: clamp(12px, 0.88vw, 15px);
+  font-size: clamp(11px, min(0.84vw, 1.45vh), 14px);
   color: rgba(225, 222, 245, 0.55);
 }
 
@@ -1669,7 +2215,7 @@ main {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(10px, 1vw, 18px);
+  gap: clamp(6px, 0.9vh, 14px);
 }
 
 .feature1__moment-label {
@@ -1683,9 +2229,7 @@ main {
 .moment-frame {
   position: relative;
   width: 100%;
-  max-width: clamp(360px, 42vw, 680px);
-  /* Slightly wider aspect so the frame reads as a flat horizontal video
-     box (closer to 16:9) rather than nearly square. */
+  max-width: min(40vw, 54vh, 640px);
   aspect-ratio: 16 / 9;
   border-radius: 6px;
 }
@@ -1772,20 +2316,20 @@ main {
 
 .moment-waveform {
   width: 100%;
-  max-width: clamp(360px, 42vw, 680px);
-  height: clamp(20px, 2vw, 32px);
+  max-width: min(40vw, 54vh, 640px);
+  height: clamp(15px, 2.2vh, 28px);
   color: rgba(124, 92, 255, 0.65);
 }
 
 .moment-waveform svg { width: 100%; height: 100%; display: block; }
 
 .feature1__moment-caption {
-  font-size: clamp(11px, 0.85vw, 14px);
+  font-size: clamp(10.5px, min(0.82vw, 1.4vh), 13.5px);
   color: rgba(225, 222, 245, 0.6);
   text-align: center;
   margin: 0;
-  line-height: 1.5;
-  max-width: clamp(360px, 42vw, 680px);
+  line-height: 1.4;
+  max-width: min(40vw, 54vh, 640px);
 }
 
 .moment-mark { color: #ff7c9c; font-weight: 500; }
@@ -1794,7 +2338,7 @@ main {
 .meaning-cards {
   display: flex;
   flex-direction: column;
-  gap: clamp(8px, 0.8vw, 14px);
+  gap: clamp(6px, 0.85vh, 12px);
 }
 
 .meaning-card {
@@ -1802,9 +2346,9 @@ main {
   position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: clamp(12px, 1.1vw, 18px);
+  gap: clamp(10px, 1vw, 16px);
   align-items: center;
-  padding: clamp(12px, 1.1vw, 18px) clamp(14px, 1.2vw, 20px);
+  padding: clamp(8px, 1.05vh, 15px) clamp(12px, 1.1vw, 18px);
   border-radius: 14px;
   /* Soft accent-tinted background, much like the design's "dyed" cards. */
   background:
@@ -1835,8 +2379,8 @@ main {
 /* Filled circle icon — solid accent background with a slightly darker
  * accent line-art inside, so the icon reads as a strong "color stamp". */
 .meaning-card__icon {
-  width:  clamp(42px, 3.2vw, 56px);
-  height: clamp(42px, 3.2vw, 56px);
+  width:  clamp(34px, min(2.9vw, 4.5vh), 52px);
+  height: clamp(34px, min(2.9vw, 4.5vh), 52px);
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -1853,13 +2397,13 @@ main {
 .meaning-card__body {
   display: flex;
   flex-direction: column;
-  gap: clamp(2px, 0.3vw, 5px);
+  gap: clamp(1px, 0.25vh, 4px);
   min-width: 0;
 }
 
 /* Title is now accent-colored, not white — gives each card its identity. */
 .meaning-card__title {
-  font-size: clamp(14px, 1.1vw, 18px);
+  font-size: clamp(13px, min(1.05vw, 1.8vh), 17px);
   font-weight: 700;
   color: var(--accent);
   margin: 0;
@@ -1868,41 +2412,41 @@ main {
 }
 
 .meaning-card__desc {
-  font-size: clamp(11px, 0.85vw, 14px);
+  font-size: clamp(10.5px, min(0.82vw, 1.4vh), 13.5px);
   color: rgba(225, 222, 245, 0.62);
   margin: 0;
-  line-height: 1.45;
+  line-height: 1.35;
 }
 
 /* Italic accent-colored example quote — the "lived voice" of the meaning. */
 .meaning-card__quote {
-  font-size: clamp(11px, 0.85vw, 14px);
+  font-size: clamp(10.5px, min(0.82vw, 1.4vh), 13.5px);
   color: color-mix(in srgb, var(--accent) 75%, #ffffff);
   font-style: italic;
-  margin: clamp(3px, 0.3vw, 6px) 0 0;
-  line-height: 1.45;
+  margin: clamp(1px, 0.25vh, 4px) 0 0;
+  line-height: 1.35;
 }
 
 /* Two stacked capability chips on the right, vertically centered. */
 .meaning-card__caps {
   display: flex;
   flex-direction: column;
-  gap: clamp(5px, 0.5vw, 8px);
+  gap: clamp(4px, 0.5vh, 7px);
   align-self: center;
   flex-shrink: 0;
 }
 
 .meaning-card__cap {
-  font-size: clamp(9.5px, 0.72vw, 11.5px);
+  font-size: clamp(9px, min(0.7vw, 1.25vh), 11px);
   font-weight: 600;
   text-align: center;
-  line-height: 1.25;
+  line-height: 1.2;
   color: color-mix(in srgb, var(--accent) 70%, #ffffff);
   background: color-mix(in srgb, var(--accent) 14%, rgba(15, 8, 30, 0.5));
   border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
-  padding: 6px 10px;
+  padding: clamp(4px, 0.55vh, 6px) 9px;
   border-radius: 8px;
-  width: clamp(86px, 7.5vw, 122px);
+  width: clamp(84px, 7.2vw, 118px);
   display: grid;
   place-items: center;
 }
@@ -1916,14 +2460,15 @@ main {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: clamp(10px, 0.9vw, 16px);
+  gap: clamp(5px, 0.75vh, 12px);
+  flex: 0 0 auto;
 }
 
 .feature1__flow-card {
   display: flex;
   align-items: center;
-  gap: clamp(18px, 2vw, 36px);
-  padding: clamp(18px, 1.6vw, 30px) clamp(24px, 2.2vw, 42px);
+  gap: clamp(14px, 1.8vw, 32px);
+  padding: clamp(10px, 1.45vh, 22px) clamp(18px, 2vw, 38px);
   border-radius: 16px;
   border: 1px solid rgba(124, 92, 255, 0.18);
   background: rgba(20, 14, 50, 0.32);
@@ -1936,7 +2481,7 @@ main {
   gap: 2px;
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  font-size: clamp(10px, 0.78vw, 13px);
+  font-size: clamp(9.5px, min(0.75vw, 1.3vh), 12.5px);
   font-weight: 600;
   color: rgba(225, 222, 245, 0.55);
   line-height: 1.35;
@@ -1955,7 +2500,7 @@ main {
   flex: 1;
   display: flex;
   align-items: center;
-  gap: clamp(10px, 1vw, 16px);
+  gap: clamp(10px, 0.95vw, 15px);
   /* No per-step card chrome — everything sits inside the outer .flow-card */
   padding: 0;
   background: none;
@@ -1964,8 +2509,8 @@ main {
 }
 
 .step__icon {
-  width:  clamp(48px, 4.4vw, 72px);
-  height: clamp(48px, 4.4vw, 72px);
+  width:  clamp(38px, min(3.9vw, 5.6vh), 64px);
+  height: clamp(38px, min(3.9vw, 5.6vh), 64px);
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -1985,16 +2530,16 @@ main {
 .step__body {
   display: flex;
   flex-direction: column;
-  gap: clamp(2px, 0.3vw, 6px);
+  gap: clamp(1px, 0.25vh, 5px);
   min-width: 0;
 }
 
 .step__title {
-  font-size: clamp(13px, 1.05vw, 17px);
+  font-size: clamp(12.5px, min(1vw, 1.7vh), 16.5px);
   font-weight: 600;
   color: #ffffff;
   margin: 0;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
 .step__num {
@@ -2004,32 +2549,32 @@ main {
 }
 
 .step__desc {
-  font-size: clamp(11px, 0.82vw, 13.5px);
+  font-size: clamp(10.5px, min(0.8vw, 1.38vh), 13px);
   color: rgba(225, 222, 245, 0.6);
   margin: 0;
-  line-height: 1.45;
+  line-height: 1.38;
 }
 
 .step__quote {
-  font-size: clamp(11px, 0.82vw, 13.5px);
+  font-size: clamp(10.5px, min(0.8vw, 1.38vh), 13px);
   color: #5cd2ff;
   font-style: italic;
-  margin-top: clamp(3px, 0.3vw, 6px);
+  margin-top: clamp(2px, 0.25vh, 5px);
   letter-spacing: 0.005em;
 }
 
 .step__tags {
   display: flex;
   gap: clamp(4px, 0.4vw, 8px);
-  margin-top: clamp(5px, 0.5vw, 9px);
+  margin-top: clamp(3px, 0.45vh, 7px);
   flex-wrap: wrap;
 }
 
 .step__tag {
-  font-size: clamp(11px, 0.85vw, 14px);
+  font-size: clamp(10px, min(0.8vw, 1.35vh), 13px);
   font-weight: 600;
   letter-spacing: 0.005em;
-  padding: 4px 14px;
+  padding: clamp(2px, 0.35vh, 4px) 12px;
   border-radius: 100px;
   border: none;
   /* "Dyed-glass" pill: filled with ~30% accent over a dark base; text is

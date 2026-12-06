@@ -8,7 +8,7 @@
       name="description"
       content="Ego-Introspect — a dataset for egocentric introspection."
     />
-    <link rel="stylesheet" href="./assets/css/main.css?v=20261202" />
+    <link rel="stylesheet" href="./assets/css/main.css?v=20261207" />
   </head>
   <body>
     <!-- ===================== Navigation ===================== -->
@@ -635,9 +635,9 @@
                     <section class="feature1__col feature1__col--meaning">
                       <header class="feature1__col-head">
                         <div class="feature1__col-eyebrow">Wearer-Provided Meaning</div>
+                        <h3 class="feature1__col-q">What did it mean to me?</h3>
                         <div class="feature1__col-sub">Subjective state only I can report</div>
                       </header>
-                      <h3 class="feature1__col-q">What did it mean to me?</h3>
 
                       <div class="meaning-cards">
                         <article class="meaning-card" style="--accent:#ffc56c">
@@ -985,8 +985,60 @@
                   </div>
                 </div>
               </article>
+              <!-- Slide 3 — Feature 03: Captured in User-Chosen Daily Scenarios -->
               <article class="slide" data-slide="3">
-                <div class="slide-placeholder">Slide 04 — coming soon</div>
+                <div class="feature3" data-feature3>
+                  <header class="feature3__header">
+                    <h2 class="feature3__title">Captured in User-Chosen Daily Scenarios</h2>
+                    <p class="feature3__subtitle">
+                      Individual <span class="feature3__mark">recording choices</span>, shared everyday scenes.
+                    </p>
+                  </header>
+
+                  <div class="feature3__stage" data-f3-stage>
+                    <!-- Row 1, Col 1: Left section title + scene filter pills -->
+                    <div class="feature3__left-head">
+                      <div class="feature3__heading-group">
+                        <div class="feature3__eyebrow feature3__eyebrow--cyan">Participant Recordings</div>
+                        <h3 class="feature3__subhead">Different people, different routines</h3>
+                      </div>
+                      <div class="feature3__pills" data-f3-pills role="tablist" aria-label="Filter by daily scenario"></div>
+                    </div>
+
+                    <!-- Row 1, Col 2: Right cluster header -->
+                    <div class="feature3__right-head" data-f3-right-head>
+                      <div class="feature3__eyebrow feature3__eyebrow--violet">Shared Scenes</div>
+                      <h3 class="feature3__subhead" data-f3-right-title>Eating across participants</h3>
+                    </div>
+
+                    <!-- Row 2, Col 1: Participant sequential activity chains (P01–P04) -->
+                    <div class="feature3__matrix" data-f3-matrix></div>
+
+                    <!-- Row 2, Col 2: Expandable organic scene cluster panel -->
+                    <aside class="f3-cluster" data-f3-cluster aria-label="Shared scene cluster">
+                      <div class="f3-cluster__top">
+                        <span class="f3-cluster__badge" data-f3-badge>Eating</span>
+                        <button class="f3-cluster__close" type="button" data-f3-close aria-label="Close cluster">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                          </svg>
+                        </button>
+                      </div>
+
+                      <div class="f3-cluster__canvas">
+                        <!-- Organic semantic cluster contour + ambient glow -->
+                        <svg class="f3-cluster__hull" data-f3-hull viewBox="0 0 360 380" preserveAspectRatio="none" aria-hidden="true"></svg>
+                        <div class="f3-cluster__cards" data-f3-cluster-cards></div>
+                      </div>
+                    </aside>
+
+                    <!-- Row 3, Col 1: Sequence caption -->
+                    <p class="feature3__caption" data-f3-caption>
+                      Recorded segments in sequence &middot; Gaps omitted
+                    </p>
+                  </div>
+                </div>
               </article>
             </div>
 
@@ -1120,10 +1172,11 @@
     <!-- ===================== GSAP + ScrollTrigger ===================== -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-    <script src="./assets/data/hero-icons.js?v=20261202"></script>
-    <script src="./assets/data/hero-cards.js?v=20261202"></script>
-    <script src="./assets/data/feature2-p33.js?v=20261202"></script>
-    <script src="./assets/js/main.js?v=20261202"></script>
-    <script src="./assets/js/contrib.js?v=20261202"></script>
+    <script src="./assets/data/hero-icons.js?v=20261207"></script>
+    <script src="./assets/data/hero-cards.js?v=20261207"></script>
+    <script src="./assets/data/feature2-p33.js?v=20261207"></script>
+    <script src="./assets/data/feature3-scenarios.js?v=20261207"></script>
+    <script src="./assets/js/main.js?v=20261207"></script>
+    <script src="./assets/js/contrib.js?v=20261207"></script>
   </body>
 </html>
