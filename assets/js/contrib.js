@@ -11,11 +11,11 @@
     { initials: "ET", name: "Eduardus Tjitrahardja",            grad: ["#5c8bff", "#21c1ff"], photo: "./assets/contrib/eduardus-tjitrahardja.jpg", url: "https://www.edutjie.net/" },
     { initials: "BP", name: "Borislav Pavlov",                  grad: ["#5c5cff", "#21c1ff"], photo: "./assets/contrib/borislav-pavlov.jpg", url: "" },
     { initials: "FG", name: "Fangfei Gou",                      grad: ["#7c5cff", "#ff5cd6"], photo: "./assets/contrib/fangfei-gou.jpg",     url: "" },
-    { initials: "JD", name: "Jose Manuel Davila",               grad: ["#5cffe0", "#21c1ff"], photo: "./assets/contrib/jose-manuel-davila.jpg", url: "" },
+    { initials: "JD", name: "Jose Manuel Davila",               grad: ["#5cffe0", "#21c1ff"], photo: "./assets/contrib/jose-manuel-davila.jpg", url: "https://josemanueldavilamancilla.github.io/" },
     { initials: "DS", name: "Dai Shi",                          grad: ["#5c5cff", "#7c5cff"], photo: "./assets/contrib/dai-shi.jpg",         url: "" },
     { initials: "RX", name: "Ran Xu",                           grad: ["#21c1ff", "#5cffd6"], photo: "./assets/contrib/ran-xu.jpg",          url: "" },
-    { initials: "YW", name: "Yuntao Wang",           mark: "‡", grad: ["#a05cff", "#5c5cff"], photo: "./assets/contrib/yuntao-wang.jpg",     url: "" },
-    { initials: "ML", name: "Miao Liu",              mark: "‡", grad: ["#b85cff", "#5c8bff"], photo: "./assets/contrib/miao-liu.jpg",        url: "" },
+    { initials: "YW", name: "Yuntao Wang",           mark: "‡", grad: ["#a05cff", "#5c5cff"], photo: "./assets/contrib/yuntao-wang.jpg",     url: "https://pi.cs.tsinghua.edu.cn/lab/people/YuntaoWang/" },
+    { initials: "ML", name: "Miao Liu",              mark: "‡", grad: ["#b85cff", "#5c8bff"], photo: "./assets/contrib/miao-liu.jpg",        url: "https://aptx4869lm.github.io/" },
   ];
 
   document.addEventListener("DOMContentLoaded", () => {

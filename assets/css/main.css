@@ -2997,6 +2997,22 @@ main {
   border-color: rgba(124, 92, 255, 0.5);
 }
 
+.contrib__ack {
+  position: relative;
+  z-index: 1;
+  margin: 24px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 12px;
+  line-height: 1.65;
+  color: rgba(245, 245, 247, 0.54);
+}
+
+.contrib__ack span {
+  color: rgba(245, 245, 247, 0.78);
+  font-weight: 500;
+}
+
 /* --- Responsive --- */
 @media (max-width: 960px) {
   .contrib__avatars {
