@@ -8,7 +8,7 @@
       name="description"
       content="Ego-Introspect — a dataset for egocentric introspection."
     />
-    <link rel="stylesheet" href="./assets/css/main.css?v=20261218" />
+    <link rel="stylesheet" href="./assets/css/main.css?v=20261222d" />
   </head>
   <body>
     <!-- ===================== Navigation ===================== -->
@@ -43,6 +43,29 @@
       <!-- ===================== Hero (pinned + scrubbed) ===================== -->
       <section class="hero" id="hero" data-hero data-snap>
         <div class="hero__bg" data-hero-bg></div>
+
+        <!-- Pinned top news announcement -->
+        <a
+          class="hero__news"
+          href="https://huggingface.co/datasets/THU-PI-Sensing/EgoIntrospect-test-open/"
+          target="_blank"
+          rel="noopener"
+        >
+          <span class="hero__news-badge">
+            <span class="hero__news-dot" aria-hidden="true"></span>
+            News
+          </span>
+          <span class="hero__news-text">
+            The Ego-Introspect <strong>Public Test Set</strong> is now openly available on Hugging Face
+          </span>
+          <span class="hero__news-cta">
+            Access Dataset
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </span>
+        </a>
 
         <!-- Cards (rendered by JS from window.HERO_CARDS) -->
         <div class="hero__cards" data-cards-layer></div>
@@ -141,7 +164,10 @@
                       ║                              transparent PNG asset║
                       ╚═══════════════════════════════════════════════════╝
                     -->
-                    <div class="glance__orbit" data-orbit-mode="svg" aria-hidden="true">
+                    <div class="glance__orbit" data-orbit-mode="particles" aria-hidden="true">
+                      <!-- ─── Mode C: silky Canvas stardust + volumetric bloom ─── -->
+                      <canvas class="orbit-canvas" data-glance-canvas></canvas>
+
                       <!-- ─── Mode B: pre-rendered PNG artwork ─── -->
                       <img class="orbit-image"
                            src="./assets/homepage/neon_asset_transparent.png"
@@ -335,7 +361,7 @@
                         </svg>
                       </div>
 
-                      <div class="stat stat--top">
+                      <div class="stat stat--top" data-stat-anchor="0">
                         <div class="stat__icon">
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="12" cy="12" r="9" />
@@ -348,7 +374,7 @@
                         </div>
                       </div>
 
-                      <div class="stat stat--right">
+                      <div class="stat stat--right" data-stat-anchor="2">
                         <div class="stat__icon">
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <rect x="3"  y="3"  width="7" height="7" rx="1.2" />
@@ -363,7 +389,7 @@
                         </div>
                       </div>
 
-                      <div class="stat stat--bottom">
+                      <div class="stat stat--bottom" data-stat-anchor="3">
                         <div class="stat__icon">
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
                             <path d="M2 10v4" />
@@ -380,7 +406,7 @@
                         </div>
                       </div>
 
-                      <div class="stat stat--left">
+                      <div class="stat stat--left" data-stat-anchor="1">
                         <div class="stat__icon">
                           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
@@ -1065,24 +1091,218 @@
         </div>
       </section>
 
-      <section class="section section--accent" data-snap>
-        <div class="section__inner">
-          <div class="section__eyebrow">Section 03</div>
-          <h2 class="section__title">The data.</h2>
-          <p class="section__body">
-            Placeholder for dataset stats, sample visualizations, and collection
-            methodology.
-          </p>
-        </div>
-      </section>
+      <!-- ===================== Benchmark Leaderboard ===================== -->
+      <section class="section benchmark" id="benchmark" data-snap data-benchmark>
+        <div class="benchmark__inner">
+          <header class="benchmark__header">
+            <div class="benchmark__heading">
+              <h2 class="benchmark__title">Benchmark Leaderboard</h2>
+              <p class="benchmark__subtitle">
+                Leaderboards across three internal-state domains of eight representative models, ranked by task-averaged accuracy (%).
+              </p>
+            </div>
+            <div class="benchmark__legend" aria-label="Model categories">
+              <span class="lb-legend"><i class="lb-swatch lb-swatch--prop"></i>Proprietary Models</span>
+              <span class="lb-legend"><i class="lb-swatch lb-swatch--open"></i>Open-Weight Models (7B–8B)</span>
+            </div>
+          </header>
 
-      <section class="section section--alt" data-snap>
-        <div class="section__inner">
-          <div class="section__eyebrow">Section 04</div>
-          <h2 class="section__title">The benchmark.</h2>
-          <p class="section__body">
-            Placeholder for tasks, metrics, and leaderboard preview.
-          </p>
+          <div class="lb-grid">
+            <!-- (a) Affective Experience -->
+            <article class="lb-card" style="--dom-accent: #ffc56c">
+              <header class="lb-card__head">
+                <h3 class="lb-card__title">
+                  <span class="lb-card__dot" aria-hidden="true"></span>
+                  <span>Affective Experience</span>
+                </h3>
+                <div class="lb-axis" aria-hidden="true">
+                  <span class="lb-axis__spacer"></span>
+                  <span class="lb-axis__ticks"><i>0</i><i>35</i><i>70</i></span>
+                  <span class="lb-axis__score-spacer"></span>
+                </div>
+              </header>
+              <ol class="lb-list">
+                <li class="lb-row lb-row--top" data-lb-model="Gemini-3.1-Pro">
+                  <span class="lb-rank">1</span>
+                  <span class="lb-model">Gemini-3.1-Pro</span>
+                  <span class="lb-track"><span class="lb-fill lb-fill--prop" style="--w: 87.00%"></span></span>
+                  <span class="lb-score">60.90</span>
+                </li>
+                <li class="lb-row" data-lb-model="Gemini-3-Flash">
+                  <span class="lb-rank">2</span>
+                  <span class="lb-model">Gemini-3-Flash</span>
+                  <span class="lb-track"><span class="lb-fill lb-fill--prop" style="--w: 86.17%"></span></span>
+                  <span class="lb-score">60.32</span>
+                </li>
+                <li class="lb-row" data-lb-model="GPT-4o">
+                  <span class="lb-rank">3</span>
+                  <span class="lb-model">GPT-4o</span>
+                  <span class="lb-track"><span class="lb-fill lb-fill--prop" style="--w: 76.57%"></span></span>
+                  <span class="lb-score">53.60</span>
+                </li>
+                <li class="lb-row" data-lb-model="Kimi-K2.5">
+                  <span class="lb-rank">4</span>
+                  <span class="lb-model">Kimi-K2.5</span>
+                  <span class="lb-track"><span class="lb-fill lb-fill--prop" style="--w: 71.61%"></span></span>
+                  <span class="lb-score">50.13</span>
+                </li>
+                <li class="lb-row" data-lb-model="Qwen3.5-Omni-Plus">
+                  <span class="lb-rank">5</span>
+                  <span class="lb-model">Qwen3.5-Omni-Plus</span>
+                  <span class="lb-track"><span class="lb-fill lb-fill--prop" style="--w: 68.67%"></span></span>
+                  <span class="lb-score">48.07</span>
+                </li>
+                <li class="lb-row" data-lb-model="Qwen3-VL-8B">
+                  <span class="lb-rank">6</span>
+                  <span class="lb-model">Qwen3-VL-8B</span>
+                  <span class="lb-track"><span class="lb-fill lb-fill--open" style="--w: 65.77%"></span></span>
+                  <span class="lb-score">46.04</span>
+                </li>
+                <li class="lb-row" data-lb-model="InternVL3.5-8B">
+                  <span class="lb-rank">7</span>
+                  <span class="lb-model">InternVL3.5-8B</span>
+                  <span class="lb-track"><span class="lb-fill lb-fill--open" style="--w: 61.97%"></span></span>
+                  <span class="lb-score">43.38</span>
+                </li>
+                <li class="lb-row" data-lb-model="LLaVA-Video-7B">
+                  <span class="lb-rank">8</span>
+                  <span class="lb-model">LLaVA-Video-7B</span>
+                  <span class="lb-track"><span class="lb-fill lb-fill--open" style="--w: 48.20%"></span></span>
+                  <span class="lb-score">33.74</span>
+                </li>
+              </ol>
+            </article>
+
+            <!-- (b) Interactive Intent -->
+            <article class="lb-card" style="--dom-accent: #ff7c9c">
+              <header class="lb-card__head">
+                <h3 class="lb-card__title">
+                  <span class="lb-card__dot" aria-hidden="true"></span>
+                  <span>Interactive Intent</span>
+                </h3>
+                <div class="lb-axis" aria-hidden="true">
+                  <span class="lb-axis__spacer"></span>
+                  <span class="lb-axis__ticks"><i>0</i><i>35</i><i>70</i></span>
+                  <span class="lb-axis__score-spacer"></span>
+                </div>
+              </header>
+              <ol class="lb-list">
+                <li class="lb-row lb-row--top" data-lb-model="Gemini-3.1-Pro">
+                  <span class="lb-rank">1</span>
+                  <span class="lb-model">Gemini-3.1-Pro</span>
+                  <span class="lb-track"><span class="lb-fill lb-fill--prop" style="--w: 81.31%"></span></span>
+                  <span class="lb-score">56.92</span>
+                </li>
+                <li class="lb-row" data-lb-model="Gemini-3-Flash">
+                  <span class="lb-rank">2</span>
+                  <span class="lb-model">Gemini-3-Flash</span>
+                  <span class="lb-track"><span class="lb-fill lb-fill--prop" style="--w: 75.07%"></span></span>
+                  <span class="lb-score">52.55</span>
+                </li>
+                <li class="lb-row" data-lb-model="Qwen3.5-Omni-Plus">
+                  <span class="lb-rank">3</span>
+                  <span class="lb-model">Qwen3.5-Omni-Plus</span>
+                  <span class="lb-track"><span class="lb-fill lb-fill--prop" style="--w: 75.04%"></span></span>
+                  <span class="lb-score">52.53</span>
+                </li>
+                <li class="lb-row" data-lb-model="Kimi-K2.5">
+                  <span class="lb-rank">4</span>
+                  <span class="lb-model">Kimi-K2.5</span>
+                  <span class="lb-track"><span class="lb-fill lb-fill--prop" style="--w: 73.81%"></span></span>
+                  <span class="lb-score">51.67</span>
+                </li>
+                <li class="lb-row" data-lb-model="InternVL3.5-8B">
+                  <span class="lb-rank">5</span>
+                  <span class="lb-model">InternVL3.5-8B</span>
+                  <span class="lb-track"><span class="lb-fill lb-fill--open" style="--w: 65.94%"></span></span>
+                  <span class="lb-score">46.16</span>
+                </li>
+                <li class="lb-row" data-lb-model="Qwen3-VL-8B">
+                  <span class="lb-rank">6</span>
+                  <span class="lb-model">Qwen3-VL-8B</span>
+                  <span class="lb-track"><span class="lb-fill lb-fill--open" style="--w: 64.69%"></span></span>
+                  <span class="lb-score">45.28</span>
+                </li>
+                <li class="lb-row" data-lb-model="GPT-4o">
+                  <span class="lb-rank">7</span>
+                  <span class="lb-model">GPT-4o</span>
+                  <span class="lb-track"><span class="lb-fill lb-fill--prop" style="--w: 57.73%"></span></span>
+                  <span class="lb-score">40.41</span>
+                </li>
+                <li class="lb-row" data-lb-model="LLaVA-Video-7B">
+                  <span class="lb-rank">8</span>
+                  <span class="lb-model">LLaVA-Video-7B</span>
+                  <span class="lb-track"><span class="lb-fill lb-fill--open" style="--w: 51.41%"></span></span>
+                  <span class="lb-score">35.99</span>
+                </li>
+              </ol>
+            </article>
+
+            <!-- (c) Cognitive Memory -->
+            <article class="lb-card" style="--dom-accent: #5cffaa">
+              <header class="lb-card__head">
+                <h3 class="lb-card__title">
+                  <span class="lb-card__dot" aria-hidden="true"></span>
+                  <span>Cognitive Memory</span>
+                </h3>
+                <div class="lb-axis" aria-hidden="true">
+                  <span class="lb-axis__spacer"></span>
+                  <span class="lb-axis__ticks"><i>0</i><i>35</i><i>70</i></span>
+                  <span class="lb-axis__score-spacer"></span>
+                </div>
+              </header>
+              <ol class="lb-list">
+                <li class="lb-row lb-row--top" data-lb-model="Gemini-3.1-Pro">
+                  <span class="lb-rank">1</span>
+                  <span class="lb-model">Gemini-3.1-Pro</span>
+                  <span class="lb-track"><span class="lb-fill lb-fill--prop" style="--w: 88.06%"></span></span>
+                  <span class="lb-score">61.64</span>
+                </li>
+                <li class="lb-row" data-lb-model="Qwen3.5-Omni-Plus">
+                  <span class="lb-rank">2</span>
+                  <span class="lb-model">Qwen3.5-Omni-Plus</span>
+                  <span class="lb-track"><span class="lb-fill lb-fill--prop" style="--w: 85.96%"></span></span>
+                  <span class="lb-score">60.17</span>
+                </li>
+                <li class="lb-row" data-lb-model="GPT-4o">
+                  <span class="lb-rank">3</span>
+                  <span class="lb-model">GPT-4o</span>
+                  <span class="lb-track"><span class="lb-fill lb-fill--prop" style="--w: 81.96%"></span></span>
+                  <span class="lb-score">57.37</span>
+                </li>
+                <li class="lb-row" data-lb-model="Kimi-K2.5">
+                  <span class="lb-rank">4</span>
+                  <span class="lb-model">Kimi-K2.5</span>
+                  <span class="lb-track"><span class="lb-fill lb-fill--prop" style="--w: 80.67%"></span></span>
+                  <span class="lb-score">56.47</span>
+                </li>
+                <li class="lb-row" data-lb-model="Gemini-3-Flash">
+                  <span class="lb-rank">5</span>
+                  <span class="lb-model">Gemini-3-Flash</span>
+                  <span class="lb-track"><span class="lb-fill lb-fill--prop" style="--w: 79.91%"></span></span>
+                  <span class="lb-score">55.94</span>
+                </li>
+                <li class="lb-row" data-lb-model="Qwen3-VL-8B">
+                  <span class="lb-rank">6</span>
+                  <span class="lb-model">Qwen3-VL-8B</span>
+                  <span class="lb-track"><span class="lb-fill lb-fill--open" style="--w: 63.96%"></span></span>
+                  <span class="lb-score">44.77</span>
+                </li>
+                <li class="lb-row" data-lb-model="InternVL3.5-8B">
+                  <span class="lb-rank">7</span>
+                  <span class="lb-model">InternVL3.5-8B</span>
+                  <span class="lb-track"><span class="lb-fill lb-fill--open" style="--w: 60.00%"></span></span>
+                  <span class="lb-score">42.00</span>
+                </li>
+                <li class="lb-row" data-lb-model="LLaVA-Video-7B">
+                  <span class="lb-rank">8</span>
+                  <span class="lb-model">LLaVA-Video-7B</span>
+                  <span class="lb-track"><span class="lb-fill lb-fill--open" style="--w: 47.57%"></span></span>
+                  <span class="lb-score">33.30</span>
+                </li>
+              </ol>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -1179,7 +1399,8 @@
     <script src="./assets/data/hero-cards.js?v=20261207"></script>
     <script src="./assets/data/feature2-p33.js?v=20261207"></script>
     <script src="./assets/data/feature3-scenarios.js?v=20261207"></script>
-    <script src="./assets/js/main.js?v=20261207"></script>
+    <script src="./assets/js/glance-particles.js?v=20261222f"></script>
+    <script src="./assets/js/main.js?v=20261222d"></script>
     <script src="./assets/js/contrib.js?v=20261218b"></script>
   </body>
 </html>

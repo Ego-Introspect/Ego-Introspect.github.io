@@ -175,6 +175,111 @@ main {
   z-index: 0;
 }
 
+/* --- Pinned top news banner (below navbar) --- */
+.hero__news {
+  position: absolute;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 32px);
+  padding: 6px 14px 6px 8px;
+  border-radius: 999px;
+  background: rgba(16, 18, 34, 0.78);
+  backdrop-filter: saturate(160%) blur(16px);
+  -webkit-backdrop-filter: saturate(160%) blur(16px);
+  border: 1px solid rgba(135, 120, 255, 0.34);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.42),
+    0 0 20px -6px rgba(124, 92, 255, 0.35);
+  font-size: 13px;
+  line-height: 1.35;
+  color: rgba(242, 244, 255, 0.9);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.hero__news:hover {
+  background: rgba(22, 25, 48, 0.88);
+  border-color: rgba(94, 224, 255, 0.52);
+  transform: translateX(-50%) translateY(-1px);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.5),
+    0 0 24px -4px rgba(33, 193, 255, 0.35);
+}
+
+.hero__news-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(124, 92, 255, 0.85), rgba(33, 193, 255, 0.78));
+  flex-shrink: 0;
+}
+
+.hero__news-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #6effc8;
+  box-shadow: 0 0 8px #6effc8;
+}
+
+.hero__news-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero__news-text strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.hero__news-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #7ee2ff;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.hero__news-cta svg {
+  transition: transform 0.2s ease;
+}
+
+.hero__news:hover .hero__news-cta svg {
+  transform: translateX(2px);
+}
+
+@media (max-width: 680px) {
+  .hero__news {
+    top: 70px;
+    font-size: 12px;
+    padding: 5px 12px 5px 6px;
+  }
+  .hero__news-cta {
+    display: none;
+  }
+}
+
 /* --- Title block (bottom-left) --- */
 .hero__title-block {
   position: absolute;
@@ -294,26 +399,28 @@ main {
   position: absolute;
   border-radius: 14px;
   overflow: hidden;
-  will-change: transform, opacity, filter;
+  will-change: transform, opacity;
   transform-origin: 50% 50%;
 
-  /* iOS-26 frosted glass — shared by every card. For media cards this
-     becomes a translucent ring around the photo/video so the hero gradient
-     and the cards behind show through. */
+  /* Translucent glass rim — avoids 22 full-card backdrop-filter framebuffer
+     readbacks behind opaque photos/videos while preserving the iOS-glass border. */
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.05) 55%,
-    rgba(255, 255, 255, 0.02) 100%
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.06) 55%,
+    rgba(255, 255, 255, 0.03) 100%
   );
-  -webkit-backdrop-filter: blur(28px) saturate(180%) brightness(1.05);
-  backdrop-filter: blur(28px) saturate(180%) brightness(1.05);
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.28),
     inset 0 -1px 0 rgba(0, 0, 0, 0.18),
-    0 22px 60px -12px rgba(0, 0, 0, 0.55),
+    0 22px 54px -12px rgba(0, 0, 0, 0.55),
     0 6px 18px -6px rgba(0, 0, 0, 0.35);
+}
+
+.card--placeholder {
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  backdrop-filter: blur(18px) saturate(165%);
 }
 
 /* Media wrap: an inner rounded container so the media sits inset from the
@@ -359,10 +466,8 @@ main {
   align-items: center;
   gap: 5px;
   padding: 4px 11px 4px 9px;
-  background: rgba(0, 0, 0, 0.4);
-  -webkit-backdrop-filter: blur(8px) saturate(160%);
-  backdrop-filter: blur(8px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(10, 12, 22, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 999px;
   font-size: 10px;
   font-weight: 600;
@@ -370,6 +475,12 @@ main {
   text-transform: uppercase;
   color: #fff;
   white-space: nowrap;
+}
+
+.card--foreground .card__tag {
+  background: rgba(0, 0, 0, 0.42);
+  -webkit-backdrop-filter: blur(8px) saturate(160%);
+  backdrop-filter: blur(8px) saturate(160%);
 }
 
 .card__tag-icon {
@@ -386,15 +497,19 @@ main {
   left: 12px;
   max-width: calc(100% - 24px);
   padding: 7px 13px;
-  background: rgba(0, 0, 0, 0.42);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  backdrop-filter: blur(12px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(10, 12, 22, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 16px;
   font-size: 11px;
   line-height: 1.4;
   color: #fff;
   font-weight: 500;
+}
+
+.card--foreground .card__annotation {
+  background: rgba(0, 0, 0, 0.44);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  backdrop-filter: blur(10px) saturate(160%);
 }
 
 /* Layer treatment — depth via blur intensity (opacity is reserved for
@@ -647,6 +762,28 @@ main {
   pointer-events: none;
 }
 
+/* ── Mode C: silky Canvas particle + volumetric bloom version ──
+ * Bleeds uniformly by 8% around all four sides so outer halo stardust and
+ * volumetric scatter fade smoothly into open space without hitting a box edge. */
+.orbit-canvas {
+  position: absolute;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  display: none;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.glance__orbit[data-orbit-mode="particles"] .orbit-bg,
+.glance__orbit[data-orbit-mode="particles"] .orbit__core,
+.glance__orbit[data-orbit-mode="particles"] .orbit-image {
+  display: none;
+}
+.glance__orbit[data-orbit-mode="particles"] .orbit-canvas {
+  display: block;
+}
+
 /* When data-orbit-mode="image", flip visibility: show the PNG, hide
  * every hand-built element (orbit SVG, central core SVG, stat callouts). */
 .glance__orbit[data-orbit-mode="image"] .orbit-bg,
@@ -693,7 +830,8 @@ main {
   gap: clamp(6px, 0.4vw, 10px);
 }
 
-/* Hologram-style frosted icon — replaces the dashed circle */
+/* Hologram-style frosted icon — softened border/glow to sit naturally next
+   to the volumetric particle field while keeping original size & shape */
 .stat__icon {
   width:  clamp(52px, 3.4vw, 80px);
   height: clamp(52px, 3.4vw, 80px);
@@ -702,25 +840,42 @@ main {
   place-items: center;
   color: #f0d6ff;
   background:
-    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.22), transparent 45%),
-    rgba(20, 14, 52, 0.55);
-  border: 1px solid rgba(216, 108, 255, 0.55);
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.18), transparent 48%),
+    rgba(18, 13, 44, 0.52);
+  border: 1px solid rgba(212, 128, 255, 0.36);
   box-shadow:
-    0 0 18px rgba(216, 108, 255, 0.5),
-    inset 0 0 16px rgba(124, 92, 255, 0.22);
+    0 0 22px rgba(196, 102, 255, 0.24),
+    inset 0 0 16px rgba(124, 92, 255, 0.18);
   backdrop-filter: blur(8px) saturate(150%);
   -webkit-backdrop-filter: blur(8px) saturate(150%);
   flex-shrink: 0;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
 }
 
 /* Right + bottom callouts get a cyan tint to match the reference design. */
 .stat--right .stat__icon,
 .stat--bottom .stat__icon {
   color: #b8edff;
-  border-color: rgba(33, 193, 255, 0.6);
+  border-color: rgba(56, 196, 255, 0.38);
   box-shadow:
-    0 0 16px rgba(33, 193, 255, 0.4),
-    inset 0 0 14px rgba(33, 193, 255, 0.2);
+    0 0 20px rgba(33, 193, 255, 0.22),
+    inset 0 0 14px rgba(33, 193, 255, 0.16);
+}
+
+.stat:hover .stat__icon {
+  transform: scale(1.04);
+  border-color: rgba(226, 162, 255, 0.62);
+  box-shadow:
+    0 0 26px rgba(208, 118, 255, 0.38),
+    inset 0 0 18px rgba(154, 108, 255, 0.26);
+}
+
+.stat--right:hover .stat__icon,
+.stat--bottom:hover .stat__icon {
+  border-color: rgba(94, 214, 255, 0.64);
+  box-shadow:
+    0 0 26px rgba(48, 198, 255, 0.36),
+    inset 0 0 16px rgba(48, 198, 255, 0.24);
 }
 
 .stat__icon svg {
@@ -2690,6 +2845,267 @@ main {
   .slide {
     flex: 0 0 86vw;
     border-radius: 22px;
+  }
+}
+
+/* ---------- Benchmark Leaderboard ---------- */
+.benchmark {
+  align-items: center;
+  padding: clamp(78px, 9vh, 108px) clamp(24px, 3.4vw, 56px) clamp(36px, 5vh, 56px);
+  background:
+    radial-gradient(65% 55% at 80% 18%, rgba(33, 193, 255, 0.12), transparent 62%),
+    radial-gradient(60% 55% at 15% 82%, rgba(124, 92, 255, 0.13), transparent 62%),
+    linear-gradient(180deg, #0d0e16 0%, #0b0b0f 100%);
+}
+
+.benchmark__inner {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.benchmark__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin-bottom: clamp(20px, 2.6vh, 32px);
+}
+
+.benchmark__title {
+  font-size: clamp(28px, 3.6vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.08;
+  margin: 0 0 8px;
+  background: linear-gradient(180deg, #ffffff 0%, #c3c6dc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.benchmark__subtitle {
+  font-size: clamp(13px, 1vw, 15.5px);
+  line-height: 1.5;
+  color: rgba(225, 224, 245, 0.68);
+  margin: 0;
+}
+
+.benchmark__legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(22, 24, 48, 0.62);
+  border: 1px solid rgba(155, 165, 225, 0.14);
+}
+
+.lb-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: rgba(225, 228, 248, 0.8);
+  white-space: nowrap;
+}
+
+.lb-swatch {
+  width: 12px;
+  height: 7px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.lb-swatch--prop {
+  background: linear-gradient(90deg, #4b82b8, #6cb6e8);
+}
+
+.lb-swatch--open {
+  background: linear-gradient(90deg, #5e8f7c, #84bfa1);
+}
+
+.lb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.5vw, 24px);
+}
+
+.lb-card {
+  --lb-cols: 16px minmax(112px, 1.15fr) minmax(84px, 1fr) 42px;
+  position: relative;
+  border-radius: 20px;
+  padding: clamp(18px, 2vh, 26px) clamp(18px, 1.6vw, 24px);
+  background:
+    radial-gradient(90% 55% at 0% 0%, color-mix(in srgb, var(--dom-accent, #7c5cff) 10%, transparent), transparent 68%),
+    linear-gradient(165deg, rgba(26, 24, 54, 0.82) 0%, rgba(16, 16, 36, 0.88) 100%);
+  border: 1px solid rgba(165, 172, 235, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 20px 48px -18px rgba(0, 0, 0, 0.55);
+}
+
+.lb-card__head {
+  padding-bottom: 10px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lb-card__title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: clamp(15.5px, 1.2vw, 18.5px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #f6f7ff;
+  margin: 0 0 10px;
+}
+
+.lb-card__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dom-accent, #7c5cff);
+  box-shadow: 0 0 10px var(--dom-accent, #7c5cff);
+  flex-shrink: 0;
+}
+
+.lb-axis {
+  display: grid;
+  grid-template-columns: var(--lb-cols);
+  column-gap: 10px;
+  align-items: center;
+}
+
+.lb-axis__spacer {
+  grid-column: 1 / 3;
+}
+
+.lb-axis__ticks {
+  grid-column: 3;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(198, 204, 236, 0.46);
+}
+
+.lb-axis__ticks i {
+  font-style: normal;
+}
+
+.lb-axis__score-spacer {
+  grid-column: 4;
+}
+
+.lb-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 0.55vh, 7px);
+}
+
+.lb-row {
+  display: grid;
+  grid-template-columns: var(--lb-cols);
+  column-gap: 10px;
+  align-items: center;
+  padding: clamp(5px, 0.65vh, 8px) 6px;
+  margin: 0 -6px;
+  border-radius: 8px;
+  transition: background 0.16s ease, opacity 0.18s ease;
+}
+
+.lb-grid.has-hover .lb-row:not(.is-hovered) {
+  opacity: 0.46;
+}
+
+.lb-row.is-hovered {
+  background: rgba(255, 255, 255, 0.06);
+  opacity: 1;
+}
+
+.lb-rank {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(195, 200, 232, 0.55);
+  text-align: right;
+}
+
+.lb-row--top .lb-rank {
+  color: var(--dom-accent, #ffd47a);
+  font-weight: 700;
+}
+
+.lb-model {
+  font-size: clamp(12.5px, 0.95vw, 14px);
+  color: rgba(236, 238, 252, 0.88);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lb-row--top .lb-model {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.lb-track {
+  position: relative;
+  height: 10px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+.lb-fill {
+  display: block;
+  height: 100%;
+  width: var(--w, 0%);
+  border-radius: 3px;
+  transform-origin: left center;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.benchmark.is-armed:not(.is-visible) .lb-fill {
+  transform: scaleX(0.08);
+}
+
+.lb-fill--prop {
+  background: linear-gradient(90deg, #477db3 0%, #6cb7ea 100%);
+}
+
+.lb-row--top .lb-fill--prop {
+  background: linear-gradient(90deg, #5492ce 0%, #84ceff 100%);
+  box-shadow: 0 0 12px rgba(108, 190, 255, 0.35);
+}
+
+.lb-fill--open {
+  background: linear-gradient(90deg, #5b8d7a 0%, #84bfa1 100%);
+}
+
+.lb-score {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: rgba(234, 236, 250, 0.85);
+}
+
+.lb-row--top .lb-score {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+@media (max-width: 1060px) {
+  .lb-grid {
+    grid-template-columns: 1fr;
+    max-width: 640px;
+    margin: 0 auto;
   }
 }
 

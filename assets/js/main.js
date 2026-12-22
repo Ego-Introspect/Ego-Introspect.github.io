@@ -11,17 +11,13 @@
 (function () {
   setupFeature2Wave();
   setupFeature3Scenarios();
+  setupBenchmarkLeaderboard();
 
   if (typeof window.gsap === "undefined" || typeof window.ScrollTrigger === "undefined") {
     return;
   }
 
   gsap.registerPlugin(ScrollTrigger);
-
-  // Take over wheel / trackpad input so ScrollTrigger can reliably detect
-  // "scroll stopped" — without this, trackpad inertia keeps scroll velocity
-  // > 0 for hundreds of ms and the snap delay never fires.
-  ScrollTrigger.normalizeScroll(true);
 
   const hero = document.querySelector("[data-hero]");
   if (!hero) return;
@@ -31,6 +27,7 @@
     renderCards(hero, window.HERO_CARDS.cards);
   }
   buildHeroTimeline(hero);
+  setupHeroVideoLifecycle(hero);
 
   // 2. Section 02 — pinned horizontal feature carousel.
   buildFeaturesCarousel();
@@ -123,11 +120,12 @@
 
     const tl = gsap.timeline({
       scrollTrigger: {
+        id: "hero-pin",
         trigger: hero,
         start: "top top",
         end: "+=140%", // pin distance — full scroll budget for reveal + buffer
         pin: true,
-        scrub: 0.6,
+        scrub: 0.25,
         anticipatePin: 1,
       },
     });
@@ -190,6 +188,32 @@
   }
 
   /**
+   * Pause all 6 hero foreground videos whenever #hero is scrolled off-screen,
+   * resuming them only while #hero intersects the viewport.
+   */
+  function setupHeroVideoLifecycle(hero) {
+    const videos = Array.from(hero.querySelectorAll("video"));
+    if (!videos.length || typeof IntersectionObserver === "undefined") return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          videos.forEach((v) => {
+            if (entry.isIntersecting) {
+              const p = v.play();
+              if (p && typeof p.catch === "function") p.catch(() => {});
+            } else {
+              v.pause();
+            }
+          });
+        });
+      },
+      { threshold: 0.02 }
+    );
+    io.observe(hero);
+  }
+
+  /**
    * Section 02 — feature carousel.
    *
    * Controls:
@@ -221,6 +245,22 @@
     let autoTimer = null;
     let resumeTimer = null;
     let inView = false;
+    const slideVideos = slides.map((s) => Array.from(s.querySelectorAll("video")));
+
+    function syncSlideVideos() {
+      slideVideos.forEach((vids, idx) => {
+        const shouldPlay = inView && idx === activeIndex;
+        vids.forEach((v) => {
+          if (shouldPlay) {
+            v.playbackRate = 2;
+            const p = v.play();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+          } else {
+            v.pause();
+          }
+        });
+      });
+    }
 
     function applyState() {
       // Step measured from the DOM each time so it survives resize.
@@ -232,6 +272,7 @@
       dots.forEach((d, i) =>
         d.classList.toggle("dot--active", i === activeIndex)
       );
+      syncSlideVideos();
     }
 
     function goTo(i) {
@@ -281,19 +322,20 @@
       })
     );
 
-    // Auto-cycle only while the section is at least half visible.
+    // Auto-cycle & video playback only while the section is in view.
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           const nowInView =
-            entry.isIntersecting && entry.intersectionRatio >= 0.5;
+            entry.isIntersecting && entry.intersectionRatio >= 0.2;
           if (nowInView === inView) return;
           inView = nowInView;
+          syncSlideVideos();
           if (inView && !resumeTimer) startAuto();
           else if (!inView) stopAuto();
         });
       },
-      { threshold: [0, 0.5, 1] }
+      { threshold: [0, 0.2, 0.5] }
     );
     observer.observe(section);
 
@@ -885,6 +927,51 @@
     selectScene(activeScene);
   }
 
+  /**
+   * Benchmark Leaderboard — cross-column hover highlight for comparing the
+   * same model's ranking across Affective / Interactive / Memory domains, plus
+   * one-shot GPU-composited scaleX bar entrance when scrolled into view.
+   */
+  function setupBenchmarkLeaderboard() {
+    const section = document.querySelector("[data-benchmark]");
+    if (!section) return;
+
+    const grid = section.querySelector(".lb-grid");
+    const rows = Array.from(section.querySelectorAll("[data-lb-model]"));
+
+    if (grid && rows.length) {
+      rows.forEach((row) => {
+        const model = row.getAttribute("data-lb-model");
+        row.addEventListener("mouseenter", () => {
+          grid.classList.add("has-hover");
+          rows.forEach((r) =>
+            r.classList.toggle("is-hovered", r.getAttribute("data-lb-model") === model)
+          );
+        });
+        row.addEventListener("mouseleave", () => {
+          grid.classList.remove("has-hover");
+          rows.forEach((r) => r.classList.remove("is-hovered"));
+        });
+      });
+    }
+
+    if (typeof IntersectionObserver !== "undefined") {
+      section.classList.add("is-armed");
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              section.classList.add("is-visible");
+              io.disconnect();
+            }
+          });
+        },
+        { threshold: 0.18 }
+      );
+      io.observe(section);
+    }
+  }
+
   function setupFeature1Arrows() {
     const wrap = document.querySelector(".feature1__columns");
     if (!wrap) return;
@@ -964,35 +1051,28 @@
     const snapSections = Array.from(document.querySelectorAll("[data-snap]"));
     if (snapSections.length < 2) return;
 
-    // For a pair (a, b):
-    //   - If `a` is pinned with a scrubbed timeline (hero), use a tight edge
-    //     threshold so mid-pin scroll isn't yanked back to either endpoint.
-    //   - Otherwise snap to whichever endpoint is closer (classic full-snap).
-    const EDGE_TIGHT = 0.04;
-
-    for (let i = 0; i < snapSections.length - 1; i++) {
-      const a = snapSections[i];
-      const b = snapSections[i + 1];
-      const aIsPinScrub = a.hasAttribute("data-hero");
+    // Snap cleanly across each section-to-section boundary:
+    //   start: "top bottom" (the exact moment section `b` begins entering from
+    //          the bottom — for #features, this is the exact pixel #hero unpins!)
+    //   end:   "top top"    (the moment section `b` locks flush at viewport top)
+    // This leaves pinned scrub zones (like #hero's 0..140vh pin) and tall
+    // sections' internal scroll completely free of mid-scroll yanking, while
+    // eliminating any half-screen dead zone between sections.
+    for (let i = 1; i < snapSections.length; i++) {
+      const b = snapSections[i];
 
       ScrollTrigger.create({
         id: `page-snap-${i}`,
-        trigger: a,
-        start: "top top",
-        endTrigger: b,
+        trigger: b,
+        start: "top bottom",
         end: "top top",
         snap: {
-          snapTo: (progress) => {
-            if (aIsPinScrub) {
-              if (progress < EDGE_TIGHT) return 0;
-              if (progress > 1 - EDGE_TIGHT) return 1;
-              return progress;
-            }
-            return progress < 0.5 ? 0 : 1;
-          },
-          duration: { min: 0.3, max: 0.55 },
-          delay: 0.08,
-          ease: "power2.inOut",
+          snapTo: [0, 1],
+          directional: true,
+          inertia: false,
+          delay: 0.16,
+          duration: { min: 0.24, max: 0.46 },
+          ease: "power2.out",
         },
       });
     }
