@@ -1,0 +1,302 @@
+/* Official EgoIntrospect Benchmark Task & Question-Type Taxonomy
+ * Source: "EgoIntrospect: An Egocentric Dataset and Benchmark for User-Centric
+ * Internal State Reasoning" (arXiv:2605.17262, Section 4 & Appendices F–K).
+ *
+ * Structure:
+ *   - Domain 1: Affective Experience — 5 question types across Task 1.1 (MoR) & Task 1.2 (EA)
+ *   - Domain 2: Interactive Intent   — 4 question types across Task 2.1 (UCR) & Task 2.2 (PRR)
+ *   - Domain 3: Cognitive Memory     — 4 question types across Task 3.1 (MRP) & Task 3.2 (MIM)
+ */
+window.BENCHMARK_TASKS = {
+  defaultDomain: "affective",
+  domains: {
+    affective: {
+      id: "affective",
+      colIndex: 0,
+      title: "Affective Experience",
+      badgeText: "5 Question Types",
+      accent: "#ffc56c",
+      summary:
+        "Task 1.1 Moment of Recording (MoR) & Task 1.2 Emotion Analysis (EA) — probing personalized capture intent and wearer-reported emotional states.",
+      tasks: [
+        {
+          id: "mor-video",
+          group: "Task 1.1 · Moment of Recording",
+          code: "MoR-Video",
+          fullName: "Moment of Recording — Video (Recording Test)",
+          format: "Binary (Yes / No)",
+          count: "744 windows",
+          modalities: ["Video", "Audio", "Gaze", "1-Shot ICL"],
+          desc: "Determine whether an egocentric video segment reflects a personally meaningful event the wearer intended to record.",
+          thumb: "./assets/homepage/page2_page4_scenarios/p60_switch.jpg",
+          scene: "Display Shelf",
+          question: "Does this segment contain an intent to record?",
+          options: [
+            { key: "Yes", text: "Capture intent — wearer wants to record this moment", correct: true },
+            { key: "No", text: "Unlabeled routine segment — no recording intent" },
+          ],
+        },
+        {
+          id: "mor-photo",
+          group: "Task 1.1 · Moment of Recording",
+          code: "MoR-Photo",
+          fullName: "Moment of Recording — Photo (Photo Test)",
+          format: "4-Way BBox MCQ",
+          count: "181 instances",
+          modalities: ["Video", "Audio", "Gaze", "⊞ BBox Candidates"],
+          desc: "Select which of four bounding-box-overlaid candidate frames marks the exact target b* the wearer intended to photograph.",
+          thumb: "./assets/homepage/page2_page3_video_frames/video_10315_11708_15.jpg",
+          bbox: { x: "30%", y: "20%", w: "42%", h: "56%" },
+          scene: "Target BBox b*",
+          question:
+            "Which bounding-box-overlaid frame identifies the target object the user chose to photograph?",
+          options: [
+            { key: "A", text: "Frame w/ bbox on wooden table corner" },
+            { key: "B", text: "Frame w/ bbox on ragdoll cat resting on stool (b*)", correct: true },
+            { key: "C", text: "Frame w/ bbox on background floor" },
+            { key: "D", text: "Frame w/ bbox on adjacent empty chair" },
+          ],
+        },
+        {
+          id: "ei-label",
+          group: "Task 1.2 · Emotion Analysis",
+          code: "EI-Label",
+          fullName: "Emotion Identification — Label",
+          format: "9-Class MCQ",
+          count: "281 instances",
+          modalities: ["Video", "Audio", "Gaze", "Physio (HR/EDA/Temp)"],
+          desc: "Classify the wearer's self-reported affective state across the 9-emotion taxonomy from audiovisual, gaze, and physiological streams.",
+          thumb: "./assets/homepage/page2_page4_scenarios/p33_eating.jpg",
+          scene: "9-Class Taxonomy",
+          question:
+            "How does the user feel under the given situation? (9 predefined emotion categories; chance 11.1%)",
+          options: [
+            { key: "A", text: "Joy / Relaxation / Achievement" },
+            { key: "B", text: "Surprise (selected from 9-class set)", correct: true },
+            { key: "C", text: "Stress / Disappointment" },
+            { key: "D", text: "Boring / Awkward / Social Connection" },
+          ],
+        },
+        {
+          id: "ei-reason",
+          group: "Task 1.2 · Emotion Analysis",
+          code: "EI-Label+Reason",
+          fullName: "Emotion Identification — Label & Reason Grounding",
+          format: "9-Pair MCQ",
+          count: "281 instances",
+          modalities: ["Video", "Audio", "Gaze", "Physio (HR/EDA/Temp)"],
+          desc: "Jointly select the wearer's true (emotion label e*, subjective reason e^{r,*}) pair among 8 MLLM-constructed distractor pairs.",
+          thumb: "./assets/homepage/page2_page3_video_frames/video_10315_11708_12.jpg",
+          scene: "Emotion + Reason",
+          question:
+            "Which (emotion label, reason) pair accurately reflects the wearer's internal state during this episode?",
+          options: [
+            { key: "A", text: "Joy — Excited to watch the two dogs play together" },
+            { key: "B", text: "Stress — Nervous as two dogs barked and fought fiercely", correct: true },
+            { key: "C", text: "Disappointment — Dogs ignored the treats in hand" },
+            { key: "D", text: "Boring — Waiting idly in the seating area (+5 pairs)" },
+          ],
+        },
+        {
+          id: "eir",
+          group: "Task 1.2 · Emotion Analysis",
+          code: "EIR",
+          fullName: "Emotion Intensity Recognition",
+          format: "4-Clip Comparison",
+          count: "88 instances",
+          modalities: ["4 × Multimodal Clips (⊞)", "Physio", "1-Shot ICL"],
+          desc: "Within-user relative comparison across four episodes of the same emotion to identify the highest (or lowest) self-rated intensity (1–5).",
+          thumb: "./assets/homepage/page2_page4_scenarios/p33_museum.jpg",
+          scene: "4-Episode ⊞",
+          question:
+            "In which of the following scenarios does the user experience the highest emotional intensity?",
+          options: [
+            { key: "A", text: "Clip 1: Savor a meal" },
+            { key: "B", text: "Clip 2: Make a handcraft" },
+            { key: "C", text: "Clip 3: Admire an architecture", correct: true },
+            { key: "D", text: "Clip 4: Buy a drink" },
+          ],
+        },
+      ],
+    },
+
+    intent: {
+      id: "intent",
+      colIndex: 1,
+      title: "Interactive Intent",
+      badgeText: "4 Question Types",
+      accent: "#ff7c9c",
+      summary:
+        "Task 2.1 User-Initiated Contextual Request (UCR) & Task 2.2 Proactive Request Recommendations (PRR) — reactive tool/query inference and proactive intervention.",
+      tasks: [
+        {
+          id: "ts",
+          group: "Task 2.1 · User-Initiated Contextual Request",
+          code: "TS",
+          fullName: "Tool Selection",
+          format: "Multi-Label (33 Tools ∪ ∅)",
+          count: "298 instances",
+          modalities: ["Video", "Audio / Transcript", "Gaze"],
+          desc: "Identify one or more external capabilities (from 33 tools, plus ∅ no-tool; 120 multi-tool cases) needed to fulfill the user's request.",
+          thumb: "./assets/homepage/page2_page4_scenarios/p60_wayfinding.jpg",
+          scene: "Taikoo Li Walk",
+          question:
+            "What tools are needed to fulfill the user's request: \"Recommend some fun places to visit in Taikoo Li\"?",
+          options: [
+            { key: "✓", text: "review_api (mandatory) + maps_api, social_media_api", correct: true },
+            { key: "·", text: "camera_control" },
+            { key: "·", text: "music_api" },
+            { key: "∅", text: "No external tool required" },
+          ],
+        },
+        {
+          id: "rp",
+          group: "Task 2.1 · User-Initiated Contextual Request",
+          code: "RP",
+          fullName: "Request Prediction",
+          format: "4-Way MCQ (Query Muted)",
+          count: "289 instances",
+          modalities: ["Video", "Muted Audio (ã)", "Gaze", "1-Shot ICL"],
+          desc: "With the spoken request removed from the audio stream, recover the participant's actual complete request ũ* from visual & gaze context.",
+          thumb: "./assets/hero-cards/images/bg-17.png",
+          scene: "Historic Architecture",
+          question:
+            "What would the user probably request given the current situation? (Spoken command muted in audio)",
+          options: [
+            { key: "A", text: "Search for the history of this painting", correct: true },
+            { key: "B", text: "Identify the identities of the characters" },
+            { key: "C", text: "Analyze the cultural origins of this painting" },
+            { key: "D", text: "Introduce the style of this architecture" },
+          ],
+        },
+        {
+          id: "ptj",
+          group: "Task 2.2 · Proactive Request Recommendations",
+          code: "PTJ",
+          fullName: "Proactive Timing Judgment",
+          format: "Binary (True / False)",
+          count: "269 clips",
+          modalities: ["Video", "Audio / Transcript", "Gaze", "1-Shot ICL"],
+          desc: "Judge whether the wearer is currently interruptible (True) or in a participant-marked non-interruptible state (False).",
+          thumb: "./assets/homepage/page2_page4_scenarios/p28_bike.jpg",
+          scene: "Bike Commute",
+          question: "Is the user open to proactive assistant interaction in this session?",
+          options: [
+            { key: "True", text: "Interruptible — proactive recommendation allowed" },
+            { key: "False", text: "Non-interruptible — do not disturb while cycling", correct: true },
+          ],
+        },
+        {
+          id: "vii",
+          group: "Task 2.2 · Proactive Request Recommendations",
+          code: "VII",
+          fullName: "Valuable Interaction Identification",
+          format: "4-Way MCQ",
+          count: "1,161 samples",
+          modalities: ["Video", "Audio / Transcript", "Gaze", "1-Shot ICL"],
+          desc: "Select the proactive recommendation r+ actually accepted by the participant among candidates rejected by the participant.",
+          thumb: "./assets/hero-cards/images/bg-18.png",
+          scene: "Museum Approach",
+          question: "Which proactive interaction would the user consider valuable or helpful?",
+          options: [
+            { key: "A", text: "Would you like me to send your current ETA to friends?" },
+            { key: "B", text: "Should I pull up your digital tickets?" },
+            { key: "C", text: "Do you need help finding exact location of Yuan Art Museum?", correct: true },
+            { key: "D", text: "Should I send your live location to the group chat?" },
+          ],
+        },
+      ],
+    },
+
+    memory: {
+      id: "memory",
+      colIndex: 2,
+      title: "Cognitive Memory",
+      badgeText: "4 Question Types",
+      accent: "#5cffaa",
+      summary:
+        "Task 3.1 Memory Recall Prediction (MRP) & Task 3.2 Memory Intent Modeling (MIM) — modeling vivid human recall, assisted retention targets, and memory lifespan.",
+      tasks: [
+        {
+          id: "mrp",
+          group: "Task 3.1 · Memory Recall Prediction",
+          code: "MRP",
+          fullName: "Memory Recall Prediction",
+          format: "4-Way MCQ",
+          count: "200 clips",
+          modalities: ["Video (180s)", "Audio / Transcript", "Gaze", "1-Shot ICL"],
+          desc: "Identify the specific vivid detail from a past first-person episode that remains most reachable in the wearer's retrospective recall.",
+          thumb: "./assets/homepage/page2_page4_scenarios/p33_museum.jpg",
+          scene: "Gallery Visit",
+          question:
+            "Which of the following details is most likely to be recalled vividly by the user in this video segment?",
+          options: [
+            { key: "A", text: "A red woolen bag on display" },
+            { key: "B", text: "A huge atlas on the stand" },
+            { key: "C", text: "A picture of a cat on the wall", correct: true },
+            { key: "D", text: "The printed gallery ticket" },
+          ],
+        },
+        {
+          id: "mar-event",
+          group: "Task 3.2 · Memory Intent Modeling",
+          code: "MAR-Event",
+          fullName: "Memory Assistance Recognition — Event (Text)",
+          format: "4-Way Text MCQ",
+          count: "51 samples",
+          modalities: ["Video", "Gaze", "1-Shot ICL"],
+          desc: "Identify the specific event or procedural knowledge the wearer explicitly intended the AI assistant to preserve for future retrieval.",
+          thumb: "./assets/hero-cards/images/bg-11.png",
+          scene: "Hands-On Craft",
+          question:
+            "Which of the following details represents the target for assisted memory retention?",
+          options: [
+            { key: "A", text: "Manicure hacks shown on tablet", correct: true },
+            { key: "B", text: "Base color selection" },
+            { key: "C", text: "UV curing process" },
+            { key: "D", text: "Nail buffing process" },
+          ],
+        },
+        {
+          id: "mar-object",
+          group: "Task 3.2 · Memory Intent Modeling",
+          code: "MAR-Object",
+          fullName: "Memory Assistance Recognition — Object (Photo)",
+          format: "4-Way BBox MCQ",
+          count: "39 samples",
+          modalities: ["Video", "Gaze", "⊞ BBox Candidates", "1-Shot ICL"],
+          desc: "Select which of four bounding-box reference frames highlights the exact physical item b* the user wanted the assistant to remember.",
+          thumb: "./assets/homepage/page2_page4_scenarios/p28_lab.jpg",
+          bbox: { x: "26%", y: "24%", w: "48%", h: "50%" },
+          scene: "Target BBox b*",
+          question:
+            "Which bounding-box reference frame anchors the exact item the user intended to preserve for future utility?",
+          options: [
+            { key: "A", text: "Frame w/ bbox on nitrile glove box" },
+            { key: "B", text: "Frame w/ bbox on cell culture hood parameters (b*)", correct: true },
+            { key: "C", text: "Frame w/ bbox on side reagent rack" },
+            { key: "D", text: "Frame w/ bbox on stainless bench edge" },
+          ],
+        },
+        {
+          id: "mli",
+          group: "Task 3.2 · Memory Intent Modeling",
+          code: "MLI",
+          fullName: "Memory Lifespan Identification",
+          format: "Binary (≤24h / >24h)",
+          count: "178 samples",
+          modalities: ["Video", "Gaze"],
+          desc: "Predict whether a designated memory item is a short-term transient need (within_24h) or warrants long-term consolidation (more_than_24h).",
+          thumb: "./assets/homepage/page2_page4_scenarios/p28_gym.jpg",
+          scene: "Training Weight",
+          question:
+            "What is the expected memory lifespan for this designated memory item (logged dumbbell training weight)?",
+          options: [
+            { key: "S", text: "Transient (within_24h, ≤24h) — e.g., temporary bike parking spot" },
+            { key: "L", text: "Consolidated (more_than_24h, >24h) — retain across sessions", correct: true },
+          ],
+        },
+      ],
+    },
+  },
+};

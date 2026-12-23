@@ -8,7 +8,7 @@
       name="description"
       content="Ego-Introspect — a dataset for egocentric introspection."
     />
-    <link rel="stylesheet" href="./assets/css/main.css?v=20261222d" />
+    <link rel="stylesheet" href="./assets/css/main.css?v=20261223a" />
   </head>
   <body>
     <!-- ===================== Navigation ===================== -->
@@ -1109,11 +1109,12 @@
 
           <div class="lb-grid">
             <!-- (a) Affective Experience -->
-            <article class="lb-card" style="--dom-accent: #ffc56c">
+            <article class="lb-card is-selected" data-lb-domain="affective" role="button" tabindex="0" aria-pressed="true" style="--dom-accent: #ffc56c">
               <header class="lb-card__head">
                 <h3 class="lb-card__title">
                   <span class="lb-card__dot" aria-hidden="true"></span>
                   <span>Affective Experience</span>
+                  <span class="lb-card__chip">5 Types</span>
                 </h3>
                 <div class="lb-axis" aria-hidden="true">
                   <span class="lb-axis__spacer"></span>
@@ -1174,11 +1175,12 @@
             </article>
 
             <!-- (b) Interactive Intent -->
-            <article class="lb-card" style="--dom-accent: #ff7c9c">
+            <article class="lb-card" data-lb-domain="intent" role="button" tabindex="0" aria-pressed="false" style="--dom-accent: #ff7c9c">
               <header class="lb-card__head">
                 <h3 class="lb-card__title">
                   <span class="lb-card__dot" aria-hidden="true"></span>
                   <span>Interactive Intent</span>
+                  <span class="lb-card__chip">4 Types</span>
                 </h3>
                 <div class="lb-axis" aria-hidden="true">
                   <span class="lb-axis__spacer"></span>
@@ -1239,11 +1241,12 @@
             </article>
 
             <!-- (c) Cognitive Memory -->
-            <article class="lb-card" style="--dom-accent: #5cffaa">
+            <article class="lb-card" data-lb-domain="memory" role="button" tabindex="0" aria-pressed="false" style="--dom-accent: #5cffaa">
               <header class="lb-card__head">
                 <h3 class="lb-card__title">
                   <span class="lb-card__dot" aria-hidden="true"></span>
                   <span>Cognitive Memory</span>
+                  <span class="lb-card__chip">4 Types</span>
                 </h3>
                 <div class="lb-axis" aria-hidden="true">
                   <span class="lb-axis__spacer"></span>
@@ -1302,6 +1305,24 @@
                 </li>
               </ol>
             </article>
+          </div>
+
+          <!-- Connected Task-Type Showcase (populated by setupBenchmarkLeaderboard) -->
+          <div class="lb-showcase" data-lb-showcase style="--dom-accent: #ffc56c; --active-col: 0" aria-live="polite">
+            <div class="lb-showcase__notch" aria-hidden="true"></div>
+            <header class="lb-showcase__head">
+              <div class="lb-showcase__title-wrap">
+                <span class="lb-showcase__dot" aria-hidden="true"></span>
+                <h3 class="lb-showcase__title" data-lb-showcase-title>Affective Experience — 5 Benchmark Question Types</h3>
+                <span class="lb-showcase__sep" aria-hidden="true">·</span>
+                <p class="lb-showcase__summary" data-lb-showcase-summary></p>
+              </div>
+              <span class="lb-showcase__hint">Click a leaderboard above to switch domain · Select a question type below to inspect</span>
+            </header>
+            <div class="lb-explorer">
+              <div class="lb-taxonomy" data-lb-taxonomy role="tablist" aria-label="Domain benchmark question types"></div>
+              <div class="lb-detail" data-lb-detail></div>
+            </div>
           </div>
         </div>
       </section>
@@ -1399,8 +1420,9 @@
     <script src="./assets/data/hero-cards.js?v=20261207"></script>
     <script src="./assets/data/feature2-p33.js?v=20261207"></script>
     <script src="./assets/data/feature3-scenarios.js?v=20261207"></script>
+    <script src="./assets/data/benchmark-tasks.js?v=20261223a"></script>
     <script src="./assets/js/glance-particles.js?v=20261222f"></script>
-    <script src="./assets/js/main.js?v=20261222d"></script>
+    <script src="./assets/js/main.js?v=20261223a"></script>
     <script src="./assets/js/contrib.js?v=20261218b"></script>
   </body>
 </html>

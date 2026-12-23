@@ -928,9 +928,12 @@
   }
 
   /**
-   * Benchmark Leaderboard — cross-column hover highlight for comparing the
-   * same model's ranking across Affective / Interactive / Memory domains, plus
-   * one-shot GPU-composited scaleX bar entrance when scrolled into view.
+   * Benchmark Leaderboard —
+   *   1. Clicking any of the 3 domain boards selects that domain and renders
+   *      its benchmark task types & sample QA cards below (default: affective).
+   *   2. Cross-column hover highlight for comparing the same model's ranking
+   *      across Affective / Interactive / Memory domains.
+   *   3. One-shot GPU-composited scaleX bar entrance when scrolled into view.
    */
   function setupBenchmarkLeaderboard() {
     const section = document.querySelector("[data-benchmark]");
@@ -938,6 +941,13 @@
 
     const grid = section.querySelector(".lb-grid");
     const rows = Array.from(section.querySelectorAll("[data-lb-model]"));
+    const cards = Array.from(section.querySelectorAll("[data-lb-domain]"));
+    const showcase = section.querySelector("[data-lb-showcase]");
+    const showcaseTitle = section.querySelector("[data-lb-showcase-title]");
+    const showcaseSummary = section.querySelector("[data-lb-showcase-summary]");
+    const taxonomyEl = section.querySelector("[data-lb-taxonomy]");
+    const detailEl = section.querySelector("[data-lb-detail]");
+    const manifest = window.BENCHMARK_TASKS;
 
     if (grid && rows.length) {
       rows.forEach((row) => {
@@ -953,6 +963,173 @@
           rows.forEach((r) => r.classList.remove("is-hovered"));
         });
       });
+    }
+
+    if (manifest && manifest.domains && cards.length && showcase && taxonomyEl && detailEl) {
+      let activeDomain = manifest.defaultDomain || "affective";
+      let activeTaskId = null;
+
+      function renderDetail(task, animate) {
+        if (!task) return;
+        activeTaskId = task.id;
+
+        Array.from(taxonomyEl.querySelectorAll("[data-task-id]")).forEach((btn) => {
+          const isMatch = btn.getAttribute("data-task-id") === task.id;
+          btn.classList.toggle("is-active", isMatch);
+          btn.setAttribute("aria-selected", isMatch ? "true" : "false");
+        });
+
+        const modsHtml = (task.modalities || [])
+          .map((m) => `<span class="lb-mod-pill">${escapeHtml(m)}</span>`)
+          .join("");
+
+        const bboxHtml = task.bbox
+          ? `<span class="lb-task__bbox" style="left:${escapeHtml(task.bbox.x)};top:${escapeHtml(task.bbox.y)};width:${escapeHtml(task.bbox.w)};height:${escapeHtml(task.bbox.h)}"></span>`
+          : "";
+
+        const optsListCls =
+          (task.options || []).length <= 2
+            ? "lb-task__opts lb-task__opts--binary"
+            : "lb-task__opts";
+
+        const optsHtml = (task.options || [])
+          .map((opt) => {
+            const cls = opt.correct
+              ? "lb-task__opt lb-task__opt--correct"
+              : "lb-task__opt";
+            const check = opt.correct
+              ? `<span class="lb-task__opt-check" aria-label="Ground truth">✓</span>`
+              : "";
+            const keySuffix = opt.key.length <= 2 && /^[A-Z0-9]$/.test(opt.key) ? "." : "";
+            return (
+              `<li class="${cls}" title="${escapeHtml(opt.key + keySuffix + " " + opt.text)}">` +
+              `<span class="lb-task__opt-key">${escapeHtml(opt.key + keySuffix)}</span>` +
+              `<span class="lb-task__opt-text">${escapeHtml(opt.text)}</span>` +
+              check +
+              `</li>`
+            );
+          })
+          .join("");
+
+        detailEl.innerHTML =
+          `<div class="lb-detail__head">` +
+          `<div class="lb-detail__title-row">` +
+          `<span class="lb-detail__code">${escapeHtml(task.code)}</span>` +
+          `<h4 class="lb-detail__name">${escapeHtml(task.fullName)}</h4>` +
+          `</div>` +
+          `<div class="lb-detail__mods">${modsHtml}</div>` +
+          `</div>` +
+          `<p class="lb-detail__desc">${escapeHtml(task.desc)}</p>` +
+          `<div class="lb-detail__body">` +
+          `<div class="lb-task__thumb-wrap">` +
+          `<img class="lb-task__thumb" src="${escapeHtml(task.thumb)}" alt="${escapeHtml(task.scene || "")}" loading="lazy" decoding="async" />` +
+          bboxHtml +
+          `<span class="lb-task__scene">${escapeHtml(task.scene || "")}</span>` +
+          `</div>` +
+          `<div class="lb-task__qa">` +
+          `<p class="lb-task__q"><span class="lb-task__q-tag">Q</span>${escapeHtml(task.question)}</p>` +
+          `<ul class="${optsListCls}">${optsHtml}</ul>` +
+          `</div>` +
+          `</div>`;
+
+        if (animate) {
+          detailEl.classList.remove("is-switching");
+          void detailEl.offsetWidth;
+          detailEl.classList.add("is-switching");
+        }
+      }
+
+      function selectDomain(domainId, animate) {
+        const dom = manifest.domains[domainId];
+        if (!dom) return;
+        activeDomain = domainId;
+
+        cards.forEach((card) => {
+          const isMatch = card.getAttribute("data-lb-domain") === domainId;
+          card.classList.toggle("is-selected", isMatch);
+          card.setAttribute("aria-pressed", isMatch ? "true" : "false");
+        });
+
+        showcase.style.setProperty("--dom-accent", dom.accent);
+        showcase.style.setProperty("--active-col", String(dom.colIndex || 0));
+
+        const tasks = dom.tasks || [];
+        if (showcaseTitle) {
+          showcaseTitle.textContent = `${dom.title} — ${dom.badgeText || tasks.length + " Question Types"}`;
+        }
+        if (showcaseSummary) {
+          showcaseSummary.textContent = dom.summary || "";
+        }
+
+        // Group question types under their parent Task (e.g. Task 1.1 / Task 1.2)
+        const groups = [];
+        const groupMap = new Map();
+        tasks.forEach((t) => {
+          const gName = t.group || dom.title;
+          if (!groupMap.has(gName)) {
+            const bucket = { label: gName, items: [] };
+            groupMap.set(gName, bucket);
+            groups.push(bucket);
+          }
+          groupMap.get(gName).items.push(t);
+        });
+
+        taxonomyEl.innerHTML = groups
+          .map((g) => {
+            const btns = g.items
+              .map(
+                (t) =>
+                  `<button type="button" class="lb-ttab" role="tab" data-task-id="${escapeHtml(t.id)}" aria-selected="false">` +
+                  `<span class="lb-ttab__row">` +
+                  `<span class="lb-ttab__code">${escapeHtml(t.code)}</span>` +
+                  `<span class="lb-ttab__count">${escapeHtml(t.count)}</span>` +
+                  `</span>` +
+                  `<span class="lb-ttab__format">${escapeHtml(t.format)}</span>` +
+                  `</button>`
+              )
+              .join("");
+            return (
+              `<div class="lb-tgroup">` +
+              `<div class="lb-tgroup__label">${escapeHtml(g.label)}</div>` +
+              `<div class="lb-tgroup__items">${btns}</div>` +
+              `</div>`
+            );
+          })
+          .join("");
+
+        Array.from(taxonomyEl.querySelectorAll("[data-task-id]")).forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tid = btn.getAttribute("data-task-id");
+            if (tid && tid !== activeTaskId) {
+              const found = tasks.find((x) => x.id === tid);
+              if (found) renderDetail(found, true);
+            }
+          });
+        });
+
+        if (tasks.length) {
+          renderDetail(tasks[0], animate);
+        }
+      }
+
+      cards.forEach((card) => {
+        const domainId = card.getAttribute("data-lb-domain");
+        card.addEventListener("click", () => {
+          if (domainId && domainId !== activeDomain) {
+            selectDomain(domainId, true);
+          }
+        });
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            if (domainId && domainId !== activeDomain) {
+              selectDomain(domainId, true);
+            }
+          }
+        });
+      });
+
+      selectDomain(activeDomain, false);
     }
 
     if (typeof IntersectionObserver !== "undefined") {
